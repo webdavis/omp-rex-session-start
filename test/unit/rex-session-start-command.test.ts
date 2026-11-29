@@ -31,6 +31,12 @@ test("shows that session naming is on", async () => {
   expect(await sut.text()).toContain("Session naming: on");
 });
 
+test("shows that session naming is off", async () => {
+  const { sut } = makeSUT({ kind: "answer", text: SESSION_START }, false);
+
+  expect(await sut.text()).toContain("Session naming: off");
+});
+
 function makeSUT(answer: RexAnswer, agentsNameSessions = false) {
   const rex = new RexSpy([answer]);
   const naming = new NamingPreferenceStub(agentsNameSessions);
