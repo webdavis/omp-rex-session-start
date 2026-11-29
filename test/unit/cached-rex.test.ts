@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { CachedRex } from "../../src/cached-rex.ts";
 import type { Clock } from "../../src/clock.ts";
-import type { Rex, RexAnswer } from "../../src/rex.ts";
+import type { RexAnswer } from "../../src/rex.ts";
+import { RexSpy } from "../helpers/rex-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START: RexAnswer = { kind: "answer", text: "You're running in a Rex terminal.\n" };
@@ -58,18 +59,6 @@ test("doesn't ask rex again for a minute after it failed", async () => {
 
   expect(rex.asks).toBe(1);
 });
-
-class RexSpy implements Rex {
-  asks = 0;
-
-  constructor(private readonly answers: RexAnswer[]) {}
-
-  async ask(): Promise<RexAnswer> {
-    const answer = this.answers[this.asks] ?? { kind: "outside" };
-    this.asks += 1;
-    return answer;
-  }
-}
 
 class FakeClock implements Clock {
   time = 0;

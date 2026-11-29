@@ -1,7 +1,6 @@
 import { expect, test } from "bun:test";
-import type { Feedback, Outcome } from "../../src/feedback.ts";
-import type { RexFailureReason } from "../../src/rex.ts";
 import { WarnOnceFeedback } from "../../src/warn-once-feedback.ts";
+import { FeedbackSpy } from "../helpers/feedback-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("passes a status through", () => {
@@ -37,18 +36,6 @@ test("still passes status updates through after a warning", () => {
 
   expect(feedback.messages).toEqual([{ warn: "timed out" }, { status: "timed out" }]);
 });
-
-class FeedbackSpy implements Feedback {
-  messages: ({ status: Outcome } | { warn: RexFailureReason })[] = [];
-
-  status(outcome: Outcome): void {
-    this.messages.push({ status: outcome });
-  }
-
-  warn(reason: RexFailureReason): void {
-    this.messages.push({ warn: reason });
-  }
-}
 
 function makeSUT() {
   const feedback = new FeedbackSpy();
