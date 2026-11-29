@@ -38,6 +38,15 @@ test("shows that the text is waiting for the first prompt when a session starts 
   expect(omp.statuses).toEqual(["rex-session-start: waiting for the first prompt…"]);
 });
 
+test("replaces the waiting status with the sent status on the first prompt", async () => {
+  const { omp } = makeSUT(INSIDE_REX);
+
+  await omp.startSession();
+  await omp.startMainAgent(["You are omp."]);
+
+  expect(omp.statuses).toEqual(["rex-session-start: waiting for the first prompt…", "rex-session-start: ✓ sent"]);
+});
+
 class OmpFake {
   ran: string[] = [];
   notifications: string[] = [];
