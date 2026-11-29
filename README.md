@@ -16,14 +16,15 @@ Restart omp after the install.
 
 There's nothing to do. Inside a Rex pane, the main agent gets the text before its first reply. Subagents don't. Outside Rex, the extension does nothing.
 
-omp's status line shows how it went:
+omp's status line shows how it's going:
 
-| Status                               | Meaning                                |
-| ------------------------------------ | -------------------------------------- |
-| `rex-session-start: ✓ sent`          | The agent got Rex's session-start text |
-| `rex-session-start: ✗ timed out`     | Rex didn't answer within a second      |
-| `rex-session-start: ✗ rex not found` | omp couldn't find the `rex` command    |
-| `rex-session-start: ✗ rex failed`    | Rex answered with an error or nothing  |
+| Status                                             | Meaning                                                  |
+| -------------------------------------------------- | -------------------------------------------------------- |
+| `rex-session-start: waiting for the first prompt…` | omp sends Rex's session-start text with the first prompt |
+| `rex-session-start: ✓ sent`                        | The agent got Rex's session-start text                   |
+| `rex-session-start: ✗ timed out`                   | Rex didn't answer within a second                        |
+| `rex-session-start: ✗ rex not found`               | omp couldn't find the `rex` command                      |
+| `rex-session-start: ✗ rex failed`                  | Rex answered with an error or nothing                    |
 
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
