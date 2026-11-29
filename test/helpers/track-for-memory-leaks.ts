@@ -1,6 +1,11 @@
 import { afterEach, expect } from "bun:test";
 import { generateHeapSnapshotForDebugging } from "bun:jsc";
 
+// Bun's type definitions leave this function out.
+declare module "bun:jsc" {
+  function generateHeapSnapshotForDebugging(): Bun.HeapSnapshot & { roots: number[]; labels: string[] };
+}
+
 const tracked: { name: string; ref: WeakRef<object> }[] = [];
 
 export function trackForMemoryLeaks(instance: object, name: string): void {
