@@ -11,12 +11,22 @@ test("passes the command and its arguments to omp", async () => {
   expect(omp.messages).toEqual([{ command: "rex", args: ["__internal", "session-start"] }]);
 });
 
+test("passes the timeout to omp", async () => {
+  const { sut, omp } = makeSUT();
+
+  await sut.run("rex", [], 1000);
+
+  expect(omp.timeouts).toEqual([1000]);
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
+  timeouts: (number | undefined)[] = [];
   result: ExecResult = { stdout: "", stderr: "", code: 0, killed: false };
 
-  exec = async (command: string, args: string[], _options?: ExecOptions): Promise<ExecResult> => {
+  exec = async (command: string, args: string[], options?: ExecOptions): Promise<ExecResult> => {
     this.messages.push({ command, args });
+    this.timeouts.push(options?.timeout);
     return this.result;
   };
 }
