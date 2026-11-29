@@ -17,11 +17,11 @@ export class CommandRex implements Rex {
     const binDir = this.environment.rexBinDir();
     const rex = binDir ? `${binDir}/rex` : "rex";
     const agentsNameSessions = await this.naming.agentsNameSessions();
-    await this.runner.run(
+    const result = await this.runner.run(
       rex,
       [...SESSION_START_FOR_OMP, `--feature-session-naming=${agentsNameSessions}`],
       REX_TIMEOUT_MS,
     );
-    return { kind: "answer", text: "" };
+    return { kind: "answer", text: result.kind === "exited" ? result.output : "" };
   }
 }

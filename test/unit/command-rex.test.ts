@@ -46,6 +46,13 @@ test("gives rex 1 second to answer", async () => {
   expect(runner.timeouts).toEqual([1000]);
 });
 
+test("answers with rex's session-start text", async () => {
+  const { sut, runner } = makeSUT();
+  runner.result = { kind: "exited", code: 0, output: "You're running in a Rex terminal.\n" };
+
+  expect(await sut.ask()).toEqual({ kind: "answer", text: "You're running in a Rex terminal.\n" });
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
