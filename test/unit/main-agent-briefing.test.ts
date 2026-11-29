@@ -43,6 +43,14 @@ test("shows why Rex's session-start text wasn't sent", async () => {
   expect(feedback.messages).toContainEqual({ status: "timed out" });
 });
 
+test("warns that Rex's session-start text couldn't be sent", async () => {
+  const { sut, feedback } = makeSUT(TIMED_OUT);
+
+  await sut.promptFor(["You are omp."], true);
+
+  expect(feedback.messages).toContainEqual({ warn: "timed out" });
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
