@@ -12,6 +12,7 @@ export class RexSessionStartCommand implements Command {
 
   async text(): Promise<string> {
     const answer = await this.rex.ask();
+    if (answer.kind === "failure") return `${EXTENSION}: couldn't send Rex's session-start text: ${answer.reason}`;
     return answer.kind === "answer" ? `${EXTENSION}: sent Rex's session-start text:\n\n${answer.text}` : "";
   }
 }

@@ -13,6 +13,12 @@ test("shows the session-start text the agent was sent", async () => {
   expect(await sut.text()).toContain(`rex-session-start: sent Rex's session-start text:\n\n${SESSION_START}`);
 });
 
+test("shows why no session-start text was sent", async () => {
+  const { sut } = makeSUT({ kind: "failure", reason: "timed out" });
+
+  expect(await sut.text()).toContain("rex-session-start: couldn't send Rex's session-start text: timed out");
+});
+
 function makeSUT(answer: RexAnswer, agentsNameSessions = false) {
   const rex = new RexSpy([answer]);
   const naming = new NamingPreferenceStub(agentsNameSessions);
