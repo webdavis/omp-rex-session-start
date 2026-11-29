@@ -1,0 +1,25 @@
+import { expect, test } from "bun:test";
+import { MainAgentBriefing } from "../../src/main-agent-briefing.ts";
+import type { RexAnswer } from "../../src/rex.ts";
+import { FeedbackSpy } from "../helpers/feedback-spy.ts";
+import { RexSpy } from "../helpers/rex-spy.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+const SESSION_START = "You're running in a Rex terminal.\n";
+const SENT: RexAnswer = { kind: "answer", text: SESSION_START };
+
+test("adds Rex's session-start text after the main agent's prompt", async () => {
+  const { sut } = makeSUT(SENT);
+
+  expect(await sut.promptFor(["You are omp."], true)).toEqual(["You are omp.", SESSION_START]);
+});
+
+function makeSUT(answer: RexAnswer) {
+  const rex = new RexSpy([answer]);
+  const feedback = new FeedbackSpy();
+  const sut = new MainAgentBriefing(rex, feedback);
+  trackForMemoryLeaks(sut, "MainAgentBriefing");
+  trackForMemoryLeaks(rex, "RexSpy");
+  trackForMemoryLeaks(feedback, "FeedbackSpy");
+  return { sut, rex, feedback };
+}
