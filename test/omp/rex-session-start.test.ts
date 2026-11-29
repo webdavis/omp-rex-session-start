@@ -33,8 +33,8 @@ test("shows what was sent with /rex-session-start", async () => {
 class OmpFake {
   ran: string[] = [];
   notifications: string[] = [];
-  private beforeAgentStart: ((event: object, ctx: object) => Promise<unknown>) | undefined;
-  private readonly commands = new Map<string, (args: string, ctx: object) => Promise<void>>();
+  private beforeAgentStart: ((event: never, ctx: never) => unknown) | undefined;
+  private readonly commands = new Map<string, (args: string, ctx: never) => Promise<void>>();
   private readonly ui = {
     setStatus: () => {},
     notify: (message: string) => {
@@ -48,20 +48,20 @@ class OmpFake {
     return { stdout, stderr: "", code: 0, killed: false };
   };
 
-  on = (event: string, handler: (event: object, ctx: object) => Promise<unknown>): void => {
+  on = (event: string, handler: (event: never, ctx: never) => unknown): void => {
     if (event === "before_agent_start") this.beforeAgentStart = handler;
   };
 
-  registerCommand = (name: string, options: { handler: (args: string, ctx: object) => Promise<void> }): void => {
+  registerCommand = (name: string, options: { handler: (args: string, ctx: never) => Promise<void> }): void => {
     this.commands.set(name, options.handler);
   };
 
-  startMainAgent(systemPrompt: string[]): Promise<unknown> {
-    return this.beforeAgentStart!({ systemPrompt }, { agent: { kind: "main" }, ui: this.ui });
+  startMainAgent(systemPrompt: string[]): unknown {
+    return this.beforeAgentStart!({ systemPrompt } as never, { agent: { kind: "main" }, ui: this.ui } as never);
   }
 
   runCommand(name: string): Promise<void> {
-    return this.commands.get(name)!("", { ui: this.ui });
+    return this.commands.get(name)!("", { ui: this.ui } as never);
   }
 }
 
