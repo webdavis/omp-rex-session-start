@@ -14,6 +14,12 @@ test("adds Rex's session-start text after the main agent's prompt", async () => 
   expect(await sut.promptFor(["You are omp."], true)).toEqual(["You are omp.", SESSION_START]);
 });
 
+test("keeps a prompt another extension made a single string whole", async () => {
+  const { sut } = makeSUT(SENT);
+
+  expect(await sut.promptFor("You are omp.", true)).toEqual(["You are omp.", SESSION_START]);
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();

@@ -1,3 +1,3 @@
 export interface Briefing {
-  promptFor(basePrompt: string[], isMainAgent: boolean): Promise<string[]>;
+  promptFor(basePrompt: string | string[], isMainAgent: boolean): Promise<string[]>;
 }
