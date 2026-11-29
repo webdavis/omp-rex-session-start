@@ -11,6 +11,16 @@ test("shows that Rex's session-start text was sent", () => {
   expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✓ sent"] }]);
 });
 
+test("shows that Rex's session-start text is waiting for the first prompt", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("waiting");
+
+  expect(ui.messages).toEqual([
+    { setStatus: ["rex-session-start", "rex-session-start: waiting for the first prompt…"] },
+  ]);
+});
+
 test("shows why Rex's session-start text wasn't sent", () => {
   const { sut, ui } = makeSUT();
 
