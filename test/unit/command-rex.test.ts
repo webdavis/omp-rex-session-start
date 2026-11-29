@@ -14,6 +14,14 @@ test("asks rex for its omp session-start text inside Rex", async () => {
   expect(runner.messages[0]?.args.slice(0, 4)).toEqual(["__internal", "session-start", "--agent", "omp"]);
 });
 
+test("tells rex agents don't name sessions when the Rex app's setting is off", async () => {
+  const { sut, runner } = makeSUT({ agentsNameSessions: false });
+
+  await sut.ask();
+
+  expect(runner.messages[0]?.args).toContain("--feature-session-naming=false");
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,

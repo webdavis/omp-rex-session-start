@@ -13,7 +13,7 @@ export class CommandRex implements Rex {
   ) {}
 
   async ask(): Promise<RexAnswer> {
-    await this.runner.run("rex", SESSION_START_FOR_OMP, 0);
+    await this.runner.run("rex", [...SESSION_START_FOR_OMP, "--feature-session-naming=false"], 0);
     return { kind: "answer", text: "" };
   }
 }
