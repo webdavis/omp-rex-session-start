@@ -8,7 +8,7 @@ export class RexAppNamingPreference implements NamingPreference {
   constructor(private readonly runner: CommandRunner) {}
 
   async agentsNameSessions(): Promise<boolean> {
-    await this.runner.run("defaults", READ_REX_APP_SESSION_NAMING, READ_TIMEOUT_MS);
-    return true;
+    const setting = await this.runner.run("defaults", READ_REX_APP_SESSION_NAMING, READ_TIMEOUT_MS);
+    return setting.kind === "exited" && setting.output.trim() === "1";
   }
 }
