@@ -6,4 +6,8 @@ export class ProcessEnvironment implements Environment {
   isInsideRex(): boolean {
     return Boolean(this.variables.REX_BLOCK);
   }
+
+  rexBinDir(): string | undefined {
+    return this.variables.REX_BIN_DIR;
+  }
 }

@@ -14,6 +14,12 @@ test("is outside Rex when REX_BLOCK is unset", () => {
   expect(sut.isInsideRex()).toBe(false);
 });
 
+test("gives Rex's bin folder from REX_BIN_DIR", () => {
+  const sut = makeSUT({ REX_BIN_DIR: "/opt/rex/bin" });
+
+  expect(sut.rexBinDir()).toBe("/opt/rex/bin");
+});
+
 function makeSUT(variables: Record<string, string | undefined>) {
   const sut = new ProcessEnvironment(variables);
   trackForMemoryLeaks(sut, "ProcessEnvironment");
