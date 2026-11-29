@@ -35,6 +35,14 @@ test("leaves the main agent's prompt unchanged when Rex fails", async () => {
   expect(await sut.promptFor(["You are omp."], true)).toEqual(["You are omp."]);
 });
 
+test("shows why Rex's session-start text wasn't sent", async () => {
+  const { sut, feedback } = makeSUT(TIMED_OUT);
+
+  await sut.promptFor(["You are omp."], true);
+
+  expect(feedback.messages).toContainEqual({ status: "timed out" });
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
