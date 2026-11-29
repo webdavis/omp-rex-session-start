@@ -1,0 +1,42 @@
+{
+  "name": "@webdavis/omp-rex-session-start",
+  "version": "0.1.0",
+  "description": "Send Rex's session-start text to an omp agent running in a Rex pane.",
+  "keywords": [
+    "omp",
+    "oh-my-pi",
+    "omp-plugin",
+    "omp-extension",
+    "rex"
+  ],
+  "license": "MIT",
+  "author": "Stephen A. Davis (https://github.com/webdavis)",
+  "homepage": "https://github.com/webdavis/omp-rex-session-start#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webdavis/omp-rex-session-start.git"
+  },
+  "bugs": {
+    "url": "https://github.com/webdavis/omp-rex-session-start/issues"
+  },
+  "type": "module",
+  "files": [
+    "src"
+  ],
+  "omp": {
+    "extensions": [
+      "./src/rex-session-start.ts"
+    ]
+  },
+  "scripts": {
+    "test": "bun test --timeout=50",
+    "check": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@oh-my-pi/pi-coding-agent": "19.3.0",
+    "prettier": "^3.10.1",
+    "typescript": "^7.0.2"
+  }
+}
