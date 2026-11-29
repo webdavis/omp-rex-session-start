@@ -20,6 +20,15 @@ test("passes the first warning through", () => {
   expect(feedback.messages).toEqual([{ warn: "timed out" }]);
 });
 
+test("drops warnings after the first", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.warn("timed out");
+  sut.warn("rex failed");
+
+  expect(feedback.messages).toEqual([{ warn: "timed out" }]);
+});
+
 class FeedbackSpy implements Feedback {
   messages: ({ status: Outcome } | { warn: RexFailureReason })[] = [];
 
