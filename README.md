@@ -1,0 +1,49 @@
+# omp-rex-session-start
+
+When [omp](https://github.com/can1357/oh-my-pi) runs in a [Rex](https://www.superlogical.com/rex) pane, this extension sends the main agent Rex's session-start text: that it runs in Rex, and which session and pane it's in. That lets the agent work with Rex on its own, such as splitting its pane or reading another tab's output.
+
+Rex gives Claude Code and Codex this text through their hooks. omp has no Rex hook, so this extension asks Rex for the same text.
+
+## Install
+
+```sh
+omp plugin install npm:@webdavis/omp-rex-session-start
+```
+
+Restart omp after the install.
+
+## Use
+
+There's nothing to do. Inside a Rex pane, the main agent gets the text before its first reply. Subagents don't. Outside Rex, the extension does nothing.
+
+omp's status line shows how it went:
+
+| Status                               | Meaning                                |
+| ------------------------------------ | -------------------------------------- |
+| `rex-session-start: ✓ sent`          | The agent got Rex's session-start text |
+| `rex-session-start: ✗ timed out`     | Rex didn't answer within a second      |
+| `rex-session-start: ✗ rex not found` | omp couldn't find the `rex` command    |
+| `rex-session-start: ✗ rex failed`    | Rex answered with an error or nothing  |
+
+A failure also shows a warning, once per session. The extension asks Rex again a minute later.
+
+Run `/rex-session-start` to see the text the agent was sent, or why none was, and whether session naming is on.
+
+## Session naming
+
+Rex can ask agents to name their sessions. This extension follows the Rex app's "Let agents name sessions" setting, so omp agents name sessions only when Claude Code and Codex agents do.
+
+## Limits
+
+- The extension needs omp 19.3 or later.
+- It reads the session naming setting from the Rex app's preferences on macOS. Elsewhere, and when the setting can't be read, agents don't name sessions.
+- The text is fetched once per omp process. A restarted or resumed session asks Rex again.
+
+## Develop
+
+```sh
+bun install
+bun run test     # every test, in milliseconds
+bun run check    # typecheck
+bun run format   # format with Prettier
+```
