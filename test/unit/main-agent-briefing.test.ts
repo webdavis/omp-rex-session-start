@@ -57,6 +57,14 @@ test("leaves a subagent's prompt unchanged", async () => {
   expect(await sut.promptFor(["You are a subagent."], false)).toEqual(["You are a subagent."]);
 });
 
+test("doesn't ask Rex for a subagent", async () => {
+  const { sut, rex } = makeSUT(SENT);
+
+  await sut.promptFor(["You are a subagent."], false);
+
+  expect(rex.asks).toBe(0);
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
