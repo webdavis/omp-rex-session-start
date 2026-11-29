@@ -25,6 +25,12 @@ test("shows that nothing is sent outside Rex", async () => {
   expect(await sut.text()).toContain("rex-session-start: omp isn't running in a Rex pane, so nothing was sent");
 });
 
+test("shows that session naming is on", async () => {
+  const { sut } = makeSUT({ kind: "answer", text: SESSION_START }, true);
+
+  expect(await sut.text()).toContain("Session naming: on");
+});
+
 function makeSUT(answer: RexAnswer, agentsNameSessions = false) {
   const rex = new RexSpy([answer]);
   const naming = new NamingPreferenceStub(agentsNameSessions);

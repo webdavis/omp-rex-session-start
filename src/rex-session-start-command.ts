@@ -11,7 +11,7 @@ export class RexSessionStartCommand implements Command {
   ) {}
 
   async text(): Promise<string> {
-    return describe(await this.rex.ask());
+    return `${describe(await this.rex.ask())}\n\nSession naming: on`;
   }
 }
 
