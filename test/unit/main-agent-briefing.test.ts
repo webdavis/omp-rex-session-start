@@ -8,6 +8,7 @@ import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 const SESSION_START = "You're running in a Rex terminal.\n";
 const SENT: RexAnswer = { kind: "answer", text: SESSION_START };
 const TIMED_OUT: RexAnswer = { kind: "failure", reason: "timed out" };
+const OUTSIDE: RexAnswer = { kind: "outside" };
 
 test("adds Rex's session-start text after the main agent's prompt", async () => {
   const { sut } = makeSUT(SENT);
@@ -63,6 +64,12 @@ test("doesn't ask Rex for a subagent", async () => {
   await sut.promptFor(["You are a subagent."], false);
 
   expect(rex.asks).toBe(0);
+});
+
+test("leaves the main agent's prompt unchanged outside Rex", async () => {
+  const { sut } = makeSUT(OUTSIDE);
+
+  expect(await sut.promptFor(["You are omp."], true)).toStrictEqual(["You are omp."]);
 });
 
 function makeSUT(answer: RexAnswer) {
