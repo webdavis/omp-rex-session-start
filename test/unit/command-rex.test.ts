@@ -94,6 +94,14 @@ test("answers outside when omp runs outside Rex", async () => {
   expect(await sut.ask()).toEqual({ kind: "outside" });
 });
 
+test("runs nothing when omp runs outside Rex", async () => {
+  const { sut, runner } = makeSUT({ inside: false });
+
+  await sut.ask();
+
+  expect(runner.messages).toEqual([]);
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
