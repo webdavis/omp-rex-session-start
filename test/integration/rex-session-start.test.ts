@@ -30,13 +30,25 @@ test("shows what was sent with /rex-session-start", async () => {
   expect(omp.notifications[0]).toContain(SESSION_START);
 });
 
+test("shows that the text is waiting for the first prompt when a session starts inside Rex", async () => {
+  const { omp } = makeSUT(INSIDE_REX);
+
+  await omp.startSession();
+
+  expect(omp.statuses).toEqual(["rex-session-start: waiting for the first prompt…"]);
+});
+
 class OmpFake {
   ran: string[] = [];
   notifications: string[] = [];
+  statuses: (string | undefined)[] = [];
+  private sessionStart: ((event: never, ctx: never) => unknown) | undefined;
   private beforeAgentStart: ((event: never, ctx: never) => unknown) | undefined;
   private readonly commands = new Map<string, (args: string, ctx: never) => Promise<void>>();
   private readonly ui = {
-    setStatus: () => {},
+    setStatus: (_key: string, text: string | undefined) => {
+      this.statuses.push(text);
+    },
     notify: (message: string) => {
       this.notifications.push(message);
     },
@@ -49,12 +61,17 @@ class OmpFake {
   };
 
   on = (event: string, handler: (event: never, ctx: never) => unknown): void => {
+    if (event === "session_start") this.sessionStart = handler;
     if (event === "before_agent_start") this.beforeAgentStart = handler;
   };
 
   registerCommand = (name: string, options: { handler: (args: string, ctx: never) => Promise<void> }): void => {
     this.commands.set(name, options.handler);
   };
+
+  startSession(kind: "main" | "sub" = "main"): unknown {
+    return this.sessionStart?.({ type: "session_start" } as never, { agent: { kind }, ui: this.ui } as never);
+  }
 
   startMainAgent(systemPrompt: string[]): unknown {
     return this.beforeAgentStart!({ systemPrompt } as never, { agent: { kind: "main" }, ui: this.ui } as never);
