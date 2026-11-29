@@ -1,0 +1,32 @@
+import { expect, test } from "bun:test";
+import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import { OmpFeedback } from "../../src/omp-feedback.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+test("shows that Rex's session-start text was sent", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("sent");
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✓ sent"] }]);
+});
+
+class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
+  messages: object[] = [];
+
+  setStatus(key: string, text: string | undefined): void {
+    this.messages.push({ setStatus: [key, text] });
+  }
+
+  notify(message: string, type?: "info" | "warning" | "error"): void {
+    this.messages.push({ notify: [message, type] });
+  }
+}
+
+function makeSUT() {
+  const ui = new UISpy();
+  const sut = new OmpFeedback(() => ui);
+  trackForMemoryLeaks(sut, "OmpFeedback");
+  trackForMemoryLeaks(ui, "UISpy");
+  return { sut, ui };
+}
