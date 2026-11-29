@@ -19,6 +19,15 @@ test("passes the timeout to omp", async () => {
   expect(omp.timeouts).toEqual([1000]);
 });
 
+test("returns the exit code", async () => {
+  const { sut, omp } = makeSUT();
+  omp.result = { stdout: "", stderr: "", code: 3, killed: false };
+
+  const result = await sut.run("rex", [], 1000);
+
+  expect(result).toMatchObject({ kind: "exited", code: 3 });
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
   timeouts: (number | undefined)[] = [];
