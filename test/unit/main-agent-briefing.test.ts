@@ -13,13 +13,13 @@ const OUTSIDE: RexAnswer = { kind: "outside" };
 test("adds Rex's session-start text after the main agent's prompt", async () => {
   const { sut } = makeSUT(SENT);
 
-  expect(await sut.promptFor(["You are omp."], true)).toEqual(["You are omp.", SESSION_START]);
+  expect(await sut.promptFor(["You are omp."], true)).toStrictEqual(["You are omp.", SESSION_START]);
 });
 
 test("keeps a prompt another extension made a single string whole", async () => {
   const { sut } = makeSUT(SENT);
 
-  expect(await sut.promptFor("You are omp.", true)).toEqual(["You are omp.", SESSION_START]);
+  expect(await sut.promptFor("You are omp.", true)).toStrictEqual(["You are omp.", SESSION_START]);
 });
 
 test("shows that Rex's session-start text was sent", async () => {
@@ -33,7 +33,7 @@ test("shows that Rex's session-start text was sent", async () => {
 test("leaves the main agent's prompt unchanged when Rex fails", async () => {
   const { sut } = makeSUT(TIMED_OUT);
 
-  expect(await sut.promptFor(["You are omp."], true)).toEqual(["You are omp."]);
+  expect(await sut.promptFor(["You are omp."], true)).toStrictEqual(["You are omp."]);
 });
 
 test("shows why Rex's session-start text wasn't sent", async () => {
@@ -55,7 +55,7 @@ test("warns that Rex's session-start text couldn't be sent", async () => {
 test("leaves a subagent's prompt unchanged", async () => {
   const { sut } = makeSUT(SENT);
 
-  expect(await sut.promptFor(["You are a subagent."], false)).toEqual(["You are a subagent."]);
+  expect(await sut.promptFor(["You are a subagent."], false)).toStrictEqual(["You are a subagent."]);
 });
 
 test("doesn't ask Rex for a subagent", async () => {
