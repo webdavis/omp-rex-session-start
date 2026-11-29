@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { CommandResult, CommandRunner } from "../../src/command-runner.ts";
 import { RexAppNamingPreference } from "../../src/rex-app-naming-preference.ts";
+import { CommandRunnerSpy } from "../helpers/command-runner-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("reads the Rex app's session naming setting", async () => {
@@ -55,18 +55,6 @@ test("agents don't name sessions when the defaults command isn't there", async (
 
   expect(await sut.agentsNameSessions()).toBe(false);
 });
-
-class CommandRunnerSpy implements CommandRunner {
-  messages: { command: string; args: string[] }[] = [];
-  timeouts: number[] = [];
-  result: CommandResult = { kind: "exited", code: 0, output: "" };
-
-  async run(command: string, args: string[], timeoutMs: number): Promise<CommandResult> {
-    this.messages.push({ command, args });
-    this.timeouts.push(timeoutMs);
-    return this.result;
-  }
-}
 
 function makeSUT() {
   const runner = new CommandRunnerSpy();
