@@ -25,6 +25,7 @@ export class CommandRex implements Rex {
     if (result.kind === "exited" && result.code === 0 && result.output.trim()) {
       return { kind: "answer", text: result.output };
     }
+    if (result.kind === "not found") return { kind: "failure", reason: "rex not found" };
     return { kind: "failure", reason: "rex failed" };
   }
 }

@@ -67,6 +67,13 @@ test("reports an empty answer from rex as rex failed", async () => {
   expect(await sut.ask()).toEqual({ kind: "failure", reason: "rex failed" });
 });
 
+test("reports a missing rex as rex not found", async () => {
+  const { sut, runner } = makeSUT();
+  runner.result = { kind: "not found" };
+
+  expect(await sut.ask()).toEqual({ kind: "failure", reason: "rex not found" });
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
