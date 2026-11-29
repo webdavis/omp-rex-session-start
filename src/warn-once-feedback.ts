@@ -8,5 +8,7 @@ export class WarnOnceFeedback implements Feedback {
     this.feedback.status(outcome);
   }
 
-  warn(_reason: RexFailureReason): void {}
+  warn(reason: RexFailureReason): void {
+    this.feedback.warn(reason);
+  }
 }

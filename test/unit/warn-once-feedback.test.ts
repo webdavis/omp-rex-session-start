@@ -12,6 +12,14 @@ test("passes a status through", () => {
   expect(feedback.messages).toEqual([{ status: "sent" }]);
 });
 
+test("passes the first warning through", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.warn("timed out");
+
+  expect(feedback.messages).toEqual([{ warn: "timed out" }]);
+});
+
 class FeedbackSpy implements Feedback {
   messages: ({ status: Outcome } | { warn: RexFailureReason })[] = [];
 
