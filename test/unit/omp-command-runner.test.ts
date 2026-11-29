@@ -46,14 +46,25 @@ test("reports a command omp killed for running too long as timed out", async () 
   expect(result).toEqual({ kind: "timed out" });
 });
 
+test("reports a command that doesn't exist as not found", async () => {
+  const { sut, omp } = makeSUT();
+  omp.error = Object.assign(new Error("no such file or directory"), { code: "ENOENT" });
+
+  const result = await sut.run("/nowhere/rex", [], 1000);
+
+  expect(result).toEqual({ kind: "not found" });
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
   timeouts: (number | undefined)[] = [];
   result: ExecResult = { stdout: "", stderr: "", code: 0, killed: false };
+  error: Error | undefined;
 
   exec = async (command: string, args: string[], options?: ExecOptions): Promise<ExecResult> => {
     this.messages.push({ command, args });
     this.timeouts.push(options?.timeout);
+    if (this.error) throw this.error;
     return this.result;
   };
 }

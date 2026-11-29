@@ -5,8 +5,12 @@ export class OmpCommandRunner implements CommandRunner {
   constructor(private readonly exec: ExtensionAPI["exec"]) {}
 
   async run(command: string, args: string[], timeoutMs: number): Promise<CommandResult> {
-    const result = await this.exec(command, args, { timeout: timeoutMs });
-    if (result.killed) return { kind: "timed out" };
-    return { kind: "exited", code: result.code, output: result.stdout };
+    try {
+      const result = await this.exec(command, args, { timeout: timeoutMs });
+      if (result.killed) return { kind: "timed out" };
+      return { kind: "exited", code: result.code, output: result.stdout };
+    } catch {
+      return { kind: "not found" };
+    }
   }
 }
