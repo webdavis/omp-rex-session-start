@@ -12,7 +12,8 @@ export class RexSessionStartCommand implements Command {
 
   async text(): Promise<string> {
     const answer = await this.rex.ask();
+    if (answer.kind === "outside") return `${EXTENSION}: omp isn't running in a Rex pane, so nothing was sent`;
     if (answer.kind === "failure") return `${EXTENSION}: couldn't send Rex's session-start text: ${answer.reason}`;
-    return answer.kind === "answer" ? `${EXTENSION}: sent Rex's session-start text:\n\n${answer.text}` : "";
+    return `${EXTENSION}: sent Rex's session-start text:\n\n${answer.text}`;
   }
 }

@@ -19,6 +19,12 @@ test("shows why no session-start text was sent", async () => {
   expect(await sut.text()).toContain("rex-session-start: couldn't send Rex's session-start text: timed out");
 });
 
+test("shows that nothing is sent outside Rex", async () => {
+  const { sut } = makeSUT({ kind: "outside" });
+
+  expect(await sut.text()).toContain("rex-session-start: omp isn't running in a Rex pane, so nothing was sent");
+});
+
 function makeSUT(answer: RexAnswer, agentsNameSessions = false) {
   const rex = new RexSpy([answer]);
   const naming = new NamingPreferenceStub(agentsNameSessions);
