@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { CommandRex } from "../../src/command-rex.ts";
-import type { Environment } from "../../src/environment.ts";
 import { CommandRunnerSpy } from "../helpers/command-runner-spy.ts";
+import { EnvironmentStub } from "../helpers/environment-stub.ts";
 import { NamingPreferenceStub } from "../helpers/naming-preference-stub.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
@@ -101,21 +101,6 @@ test("runs nothing when omp runs outside Rex", async () => {
 
   expect(runner.messages).toEqual([]);
 });
-
-class EnvironmentStub implements Environment {
-  constructor(
-    private readonly inside: boolean,
-    private readonly binDir: string | undefined,
-  ) {}
-
-  isInsideRex(): boolean {
-    return this.inside;
-  }
-
-  rexBinDir(): string | undefined {
-    return this.binDir;
-  }
-}
 
 function makeSUT({ inside = true, binDir = undefined as string | undefined, agentsNameSessions = false } = {}) {
   const runner = new CommandRunnerSpy();
