@@ -1,0 +1,17 @@
+import type { Command } from "./command.ts";
+import type { NamingPreference } from "./naming-preference.ts";
+import type { Rex } from "./rex.ts";
+
+const EXTENSION = "rex-session-start";
+
+export class RexSessionStartCommand implements Command {
+  constructor(
+    private readonly rex: Rex,
+    private readonly naming: NamingPreference,
+  ) {}
+
+  async text(): Promise<string> {
+    const answer = await this.rex.ask();
+    return answer.kind === "answer" ? `${EXTENSION}: sent Rex's session-start text:\n\n${answer.text}` : "";
+  }
+}
