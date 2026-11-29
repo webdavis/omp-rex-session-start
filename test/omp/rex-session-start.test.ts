@@ -14,6 +14,14 @@ test("sends Rex's session-start text to the main agent inside Rex", async () => 
   expect(result).toStrictEqual({ systemPrompt: ["You are omp.", SESSION_START] });
 });
 
+test("leaves the main agent alone outside Rex", async () => {
+  const { omp } = makeSUT({});
+
+  const result = await omp.startMainAgent(["You are omp."]);
+
+  expect({ result, ran: omp.ran }).toStrictEqual({ result: { systemPrompt: ["You are omp."] }, ran: [] });
+});
+
 class OmpFake {
   ran: string[] = [];
   private beforeAgentStart: ((event: object, ctx: object) => Promise<unknown>) | undefined;
