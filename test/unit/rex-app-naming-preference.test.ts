@@ -42,6 +42,13 @@ test("agents don't name sessions when the Rex app's setting is missing", async (
   expect(await sut.agentsNameSessions()).toBe(false);
 });
 
+test("agents don't name sessions when the Rex app's setting is neither 0 nor 1", async () => {
+  const { sut, runner } = makeSUT();
+  runner.result = { kind: "exited", code: 0, output: "yes\n" };
+
+  expect(await sut.agentsNameSessions()).toBe(false);
+});
+
 class CommandRunnerSpy implements CommandRunner {
   messages: { command: string; args: string[] }[] = [];
   timeouts: number[] = [];
