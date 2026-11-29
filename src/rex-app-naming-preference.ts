@@ -9,6 +9,6 @@ export class RexAppNamingPreference implements NamingPreference {
 
   async agentsNameSessions(): Promise<boolean> {
     await this.runner.run("defaults", READ_REX_APP_SESSION_NAMING, READ_TIMEOUT_MS);
-    return false;
+    return true;
   }
 }
