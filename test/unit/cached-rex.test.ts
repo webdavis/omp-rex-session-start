@@ -12,6 +12,14 @@ test("passes rex's first answer through", async () => {
   expect(await sut.ask()).toEqual(SESSION_START);
 });
 
+test("reuses rex's answer", async () => {
+  const { sut } = makeSUT([SESSION_START]);
+
+  await sut.ask();
+
+  expect(await sut.ask()).toEqual(SESSION_START);
+});
+
 class RexSpy implements Rex {
   asks = 0;
 
