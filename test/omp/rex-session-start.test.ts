@@ -22,10 +22,25 @@ test("leaves the main agent alone outside Rex", async () => {
   expect({ result, ran: omp.ran }).toStrictEqual({ result: { systemPrompt: ["You are omp."] }, ran: [] });
 });
 
+test("shows what was sent with /rex-session-start", async () => {
+  const { omp } = makeSUT(INSIDE_REX);
+
+  await omp.runCommand("rex-session-start");
+
+  expect(omp.notifications[0]).toContain(SESSION_START);
+});
+
 class OmpFake {
   ran: string[] = [];
+  notifications: string[] = [];
   private beforeAgentStart: ((event: object, ctx: object) => Promise<unknown>) | undefined;
-  private readonly ui = { setStatus: () => {}, notify: () => {} };
+  private readonly commands = new Map<string, (args: string, ctx: object) => Promise<void>>();
+  private readonly ui = {
+    setStatus: () => {},
+    notify: (message: string) => {
+      this.notifications.push(message);
+    },
+  };
 
   exec = async (command: string, _args: string[], _options?: ExecOptions): Promise<ExecResult> => {
     this.ran.push(command);
@@ -37,10 +52,16 @@ class OmpFake {
     if (event === "before_agent_start") this.beforeAgentStart = handler;
   };
 
-  registerCommand = (): void => {};
+  registerCommand = (name: string, options: { handler: (args: string, ctx: object) => Promise<void> }): void => {
+    this.commands.set(name, options.handler);
+  };
 
   startMainAgent(systemPrompt: string[]): Promise<unknown> {
     return this.beforeAgentStart!({ systemPrompt }, { agent: { kind: "main" }, ui: this.ui });
+  }
+
+  runCommand(name: string): Promise<void> {
+    return this.commands.get(name)!("", { ui: this.ui });
   }
 }
 

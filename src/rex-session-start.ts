@@ -6,6 +6,7 @@ import { OmpCommandRunner } from "./omp-command-runner.ts";
 import { OmpFeedback } from "./omp-feedback.ts";
 import { ProcessEnvironment } from "./process-environment.ts";
 import { RexAppNamingPreference } from "./rex-app-naming-preference.ts";
+import { RexSessionStartCommand } from "./rex-session-start-command.ts";
 import { SystemClock } from "./system-clock.ts";
 import { WarnOnceFeedback } from "./warn-once-feedback.ts";
 
@@ -17,10 +18,16 @@ export function rexSessionStartWith(omp: Omp, variables: Record<string, string |
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, new ProcessEnvironment(variables), naming), new SystemClock());
   const briefing = new MainAgentBriefing(rex, new WarnOnceFeedback(new OmpFeedback(() => currentUI)));
+  const command = new RexSessionStartCommand(rex, naming);
 
   omp.on("before_agent_start", async (event, ctx) => {
     currentUI = ctx.ui;
     return { systemPrompt: await briefing.promptFor(event.systemPrompt, ctx.agent.kind === "main") };
+  });
+
+  omp.registerCommand("rex-session-start", {
+    description: "Show the session-start text Rex sent the agent, and whether session naming is on",
+    handler: async (_args, ctx) => ctx.ui.notify(await command.text(), "info"),
   });
 }
 
