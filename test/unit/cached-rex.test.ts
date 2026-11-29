@@ -5,6 +5,8 @@ import type { Rex, RexAnswer } from "../../src/rex.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START: RexAnswer = { kind: "answer", text: "You're running in a Rex terminal.\n" };
+const TIMED_OUT: RexAnswer = { kind: "failure", reason: "timed out" };
+const ONE_MINUTE_MS = 60_000;
 
 test("passes rex's first answer through", async () => {
   const { sut } = makeSUT([SESSION_START]);
@@ -27,6 +29,15 @@ test("doesn't ask rex again once it has answered", async () => {
   await sut.ask();
 
   expect(rex.asks).toBe(1);
+});
+
+test("asks rex again a minute after it failed", async () => {
+  const { sut, clock } = makeSUT([TIMED_OUT, SESSION_START]);
+
+  await sut.ask();
+  clock.time += ONE_MINUTE_MS;
+
+  expect(await sut.ask()).toEqual(SESSION_START);
 });
 
 class RexSpy implements Rex {

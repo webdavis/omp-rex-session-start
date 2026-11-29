@@ -1,8 +1,11 @@
 import type { Clock } from "./clock.ts";
 import type { Rex, RexAnswer } from "./rex.ts";
 
+const RETRY_AFTER_FAILURE_MS = 60_000;
+
 export class CachedRex implements Rex {
   private answer: RexAnswer | undefined;
+  private answeredAt = 0;
 
   constructor(
     private readonly rex: Rex,
@@ -10,7 +13,14 @@ export class CachedRex implements Rex {
   ) {}
 
   async ask(): Promise<RexAnswer> {
-    this.answer ??= await this.rex.ask();
+    if (!this.answer || this.failureHasExpired()) {
+      this.answer = await this.rex.ask();
+      this.answeredAt = this.clock.now();
+    }
     return this.answer;
+  }
+
+  private failureHasExpired(): boolean {
+    return this.answer?.kind === "failure" && this.clock.now() - this.answeredAt >= RETRY_AFTER_FAILURE_MS;
   }
 }
