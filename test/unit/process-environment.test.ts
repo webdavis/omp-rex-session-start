@@ -8,6 +8,12 @@ test("is inside Rex when REX_BLOCK is set", () => {
   expect(sut.isInsideRex()).toBe(true);
 });
 
+test("is outside Rex when REX_BLOCK is unset", () => {
+  const sut = makeSUT({});
+
+  expect(sut.isInsideRex()).toBe(false);
+});
+
 function makeSUT(variables: Record<string, string | undefined>) {
   const sut = new ProcessEnvironment(variables);
   trackForMemoryLeaks(sut, "ProcessEnvironment");
