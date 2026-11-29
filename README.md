@@ -42,11 +42,12 @@ Rex can ask agents to name their sessions. This extension follows the Rex app's 
 ## Develop
 
 ```sh
-bun install
+bun install                # installs the dependencies listed in package.json
 bun test                   # runs every test
 bun test test/unit         # runs only the isolated tests, which load nothing from omp
 bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
 bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src/ and test/
-bun run format             # format with Prettier
-bun run verify             # tests, typecheck and format check
+bun run format             # formats with Prettier, rewriting the files
+bun run format:check       # checks the formatting without changing any file
+bun run verify             # runs what CI runs: the tests, the type-checker and the format check
 ```
