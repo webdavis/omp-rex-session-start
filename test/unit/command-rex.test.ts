@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { CommandRex } from "../../src/command-rex.ts";
 import type { Environment } from "../../src/environment.ts";
-import type { NamingPreference } from "../../src/naming-preference.ts";
 import { CommandRunnerSpy } from "../helpers/command-runner-spy.ts";
+import { NamingPreferenceStub } from "../helpers/naming-preference-stub.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("asks rex for its omp session-start text inside Rex", async () => {
@@ -114,14 +114,6 @@ class EnvironmentStub implements Environment {
 
   rexBinDir(): string | undefined {
     return this.binDir;
-  }
-}
-
-class NamingPreferenceStub implements NamingPreference {
-  constructor(private readonly agentsName: boolean) {}
-
-  async agentsNameSessions(): Promise<boolean> {
-    return this.agentsName;
   }
 }
 
