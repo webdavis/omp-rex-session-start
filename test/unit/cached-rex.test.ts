@@ -49,6 +49,16 @@ test("returns rex's failure for a minute after it failed", async () => {
   expect(await sut.ask()).toEqual(TIMED_OUT);
 });
 
+test("doesn't ask rex again for a minute after it failed", async () => {
+  const { sut, rex, clock } = makeSUT([TIMED_OUT, SESSION_START]);
+
+  await sut.ask();
+  clock.time += ONE_MINUTE_MS - 1;
+  await sut.ask();
+
+  expect(rex.asks).toBe(1);
+});
+
 class RexSpy implements Rex {
   asks = 0;
 
