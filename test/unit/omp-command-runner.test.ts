@@ -55,6 +55,15 @@ test("reports a command that doesn't exist as not found", async () => {
   expect(result).toEqual({ kind: "not found" });
 });
 
+test("reports any other error from omp as failed", async () => {
+  const { sut, omp } = makeSUT();
+  omp.error = Object.assign(new Error("permission denied"), { code: "EACCES" });
+
+  const result = await sut.run("rex", [], 1000);
+
+  expect(result).toEqual({ kind: "failed" });
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
   timeouts: (number | undefined)[] = [];

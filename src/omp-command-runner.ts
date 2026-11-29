@@ -9,8 +9,9 @@ export class OmpCommandRunner implements CommandRunner {
       const result = await this.exec(command, args, { timeout: timeoutMs });
       if (result.killed) return { kind: "timed out" };
       return { kind: "exited", code: result.code, output: result.stdout };
-    } catch {
-      return { kind: "not found" };
+    } catch (error) {
+      const notFound = error instanceof Error && "code" in error && error.code === "ENOENT";
+      return notFound ? { kind: "not found" } : { kind: "failed" };
     }
   }
 }
