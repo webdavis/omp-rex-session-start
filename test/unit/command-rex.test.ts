@@ -38,6 +38,14 @@ test("runs rex from Rex's bin folder when it's set", async () => {
   expect(runner.messages[0]?.command).toBe("/opt/rex/bin/rex");
 });
 
+test("gives rex 1 second to answer", async () => {
+  const { sut, runner } = makeSUT();
+
+  await sut.ask();
+
+  expect(runner.timeouts).toEqual([1000]);
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,

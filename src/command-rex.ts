@@ -4,6 +4,7 @@ import type { NamingPreference } from "./naming-preference.ts";
 import type { Rex, RexAnswer } from "./rex.ts";
 
 const SESSION_START_FOR_OMP = ["__internal", "session-start", "--agent", "omp"];
+const REX_TIMEOUT_MS = 1000;
 
 export class CommandRex implements Rex {
   constructor(
@@ -16,7 +17,11 @@ export class CommandRex implements Rex {
     const binDir = this.environment.rexBinDir();
     const rex = binDir ? `${binDir}/rex` : "rex";
     const agentsNameSessions = await this.naming.agentsNameSessions();
-    await this.runner.run(rex, [...SESSION_START_FOR_OMP, `--feature-session-naming=${agentsNameSessions}`], 0);
+    await this.runner.run(
+      rex,
+      [...SESSION_START_FOR_OMP, `--feature-session-naming=${agentsNameSessions}`],
+      REX_TIMEOUT_MS,
+    );
     return { kind: "answer", text: "" };
   }
 }
