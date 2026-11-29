@@ -1,0 +1,50 @@
+import { expect, test } from "bun:test";
+import { CommandRex } from "../../src/command-rex.ts";
+import type { Environment } from "../../src/environment.ts";
+import type { NamingPreference } from "../../src/naming-preference.ts";
+import { CommandRunnerSpy } from "../helpers/command-runner-spy.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+test("asks rex for its omp session-start text inside Rex", async () => {
+  const { sut, runner } = makeSUT();
+
+  await sut.ask();
+
+  expect(runner.messages[0]?.command).toBe("rex");
+  expect(runner.messages[0]?.args.slice(0, 4)).toEqual(["__internal", "session-start", "--agent", "omp"]);
+});
+
+class EnvironmentStub implements Environment {
+  constructor(
+    private readonly inside: boolean,
+    private readonly binDir: string | undefined,
+  ) {}
+
+  isInsideRex(): boolean {
+    return this.inside;
+  }
+
+  rexBinDir(): string | undefined {
+    return this.binDir;
+  }
+}
+
+class NamingPreferenceStub implements NamingPreference {
+  constructor(private readonly agentsName: boolean) {}
+
+  async agentsNameSessions(): Promise<boolean> {
+    return this.agentsName;
+  }
+}
+
+function makeSUT({ inside = true, binDir = undefined as string | undefined, agentsNameSessions = false } = {}) {
+  const runner = new CommandRunnerSpy();
+  const environment = new EnvironmentStub(inside, binDir);
+  const naming = new NamingPreferenceStub(agentsNameSessions);
+  const sut = new CommandRex(runner, environment, naming);
+  trackForMemoryLeaks(sut, "CommandRex");
+  trackForMemoryLeaks(runner, "CommandRunnerSpy");
+  trackForMemoryLeaks(environment, "EnvironmentStub");
+  trackForMemoryLeaks(naming, "NamingPreferenceStub");
+  return { sut, runner };
+}

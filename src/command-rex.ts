@@ -1,0 +1,19 @@
+import type { CommandRunner } from "./command-runner.ts";
+import type { Environment } from "./environment.ts";
+import type { NamingPreference } from "./naming-preference.ts";
+import type { Rex, RexAnswer } from "./rex.ts";
+
+const SESSION_START_FOR_OMP = ["__internal", "session-start", "--agent", "omp"];
+
+export class CommandRex implements Rex {
+  constructor(
+    private readonly runner: CommandRunner,
+    private readonly environment: Environment,
+    private readonly naming: NamingPreference,
+  ) {}
+
+  async ask(): Promise<RexAnswer> {
+    await this.runner.run("rex", SESSION_START_FOR_OMP, 0);
+    return { kind: "answer", text: "" };
+  }
+}
