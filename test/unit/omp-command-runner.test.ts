@@ -28,6 +28,15 @@ test("returns the exit code", async () => {
   expect(result).toMatchObject({ kind: "exited", code: 3 });
 });
 
+test("returns the output", async () => {
+  const { sut, omp } = makeSUT();
+  omp.result = { stdout: "You're running in a Rex terminal.\n", stderr: "", code: 0, killed: false };
+
+  const result = await sut.run("rex", [], 1000);
+
+  expect(result).toMatchObject({ kind: "exited", output: "You're running in a Rex terminal.\n" });
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
   timeouts: (number | undefined)[] = [];
