@@ -53,6 +53,13 @@ test("answers with rex's session-start text", async () => {
   expect(await sut.ask()).toEqual({ kind: "answer", text: "You're running in a Rex terminal.\n" });
 });
 
+test("reports rex exiting with an error as rex failed", async () => {
+  const { sut, runner } = makeSUT();
+  runner.result = { kind: "exited", code: 1, output: "" };
+
+  expect(await sut.ask()).toEqual({ kind: "failure", reason: "rex failed" });
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,

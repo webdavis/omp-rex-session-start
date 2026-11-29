@@ -22,6 +22,7 @@ export class CommandRex implements Rex {
       [...SESSION_START_FOR_OMP, `--feature-session-naming=${agentsNameSessions}`],
       REX_TIMEOUT_MS,
     );
-    return { kind: "answer", text: result.kind === "exited" ? result.output : "" };
+    if (result.kind === "exited" && result.code === 0) return { kind: "answer", text: result.output };
+    return { kind: "failure", reason: "rex failed" };
   }
 }
