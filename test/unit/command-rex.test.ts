@@ -22,6 +22,14 @@ test("tells rex agents don't name sessions when the Rex app's setting is off", a
   expect(runner.messages[0]?.args).toContain("--feature-session-naming=false");
 });
 
+test("tells rex agents name sessions when the Rex app's setting is on", async () => {
+  const { sut, runner } = makeSUT({ agentsNameSessions: true });
+
+  await sut.ask();
+
+  expect(runner.messages[0]?.args).toContain("--feature-session-naming=true");
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
