@@ -1,0 +1,32 @@
+import { expect, test } from "bun:test";
+import type { CommandResult, CommandRunner } from "../../src/command-runner.ts";
+import { RexAppNamingPreference } from "../../src/rex-app-naming-preference.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+test("reads the Rex app's session naming setting", async () => {
+  const { sut, runner } = makeSUT();
+
+  await sut.agentsNameSessions();
+
+  expect(runner.messages).toEqual([
+    { command: "defaults", args: ["read", "com.superlogical.rex", "rex.agents.names-sessions"] },
+  ]);
+});
+
+class CommandRunnerSpy implements CommandRunner {
+  messages: { command: string; args: string[] }[] = [];
+  result: CommandResult = { kind: "exited", code: 0, output: "" };
+
+  async run(command: string, args: string[], _timeoutMs: number): Promise<CommandResult> {
+    this.messages.push({ command, args });
+    return this.result;
+  }
+}
+
+function makeSUT() {
+  const runner = new CommandRunnerSpy();
+  const sut = new RexAppNamingPreference(runner);
+  trackForMemoryLeaks(sut, "RexAppNamingPreference");
+  trackForMemoryLeaks(runner, "CommandRunnerSpy");
+  return { sut, runner };
+}
