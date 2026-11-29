@@ -1,0 +1,30 @@
+import { expect, test } from "bun:test";
+import type { ExecOptions, ExecResult } from "@oh-my-pi/pi-coding-agent";
+import { OmpCommandRunner } from "../../src/omp-command-runner.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+test("passes the command and its arguments to omp", async () => {
+  const { sut, omp } = makeSUT();
+
+  await sut.run("rex", ["__internal", "session-start"], 1000);
+
+  expect(omp.messages).toEqual([{ command: "rex", args: ["__internal", "session-start"] }]);
+});
+
+class OmpExecSpy {
+  messages: { command: string; args: string[] }[] = [];
+  result: ExecResult = { stdout: "", stderr: "", code: 0, killed: false };
+
+  exec = async (command: string, args: string[], _options?: ExecOptions): Promise<ExecResult> => {
+    this.messages.push({ command, args });
+    return this.result;
+  };
+}
+
+function makeSUT() {
+  const omp = new OmpExecSpy();
+  const sut = new OmpCommandRunner(omp.exec);
+  trackForMemoryLeaks(sut, "OmpCommandRunner");
+  trackForMemoryLeaks(omp, "OmpExecSpy");
+  return { sut, omp };
+}
