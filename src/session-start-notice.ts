@@ -3,8 +3,8 @@ import type { Feedback } from "./feedback.ts";
 
 export class SessionStartNotice {
   constructor(
-    private readonly environment: Environment,
-    private readonly feedback: Feedback,
+    private readonly environment: Pick<Environment, "isInsideRex">,
+    private readonly feedback: Pick<Feedback, "status">,
   ) {}
 
   show(isMainAgent: boolean): void {
