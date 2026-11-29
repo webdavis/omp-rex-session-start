@@ -8,7 +8,8 @@ const EXTENSION = "rex-session-start";
 export class OmpFeedback implements Feedback {
   constructor(private readonly currentUI: () => FeedbackUI) {}
 
-  status(_outcome: Outcome): void {
-    this.currentUI().setStatus(EXTENSION, `${EXTENSION}: ✓ sent`);
+  status(outcome: Outcome): void {
+    const state = outcome === "sent" ? "✓ sent" : `✗ ${outcome}`;
+    this.currentUI().setStatus(EXTENSION, `${EXTENSION}: ${state}`);
   }
 }

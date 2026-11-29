@@ -11,6 +11,14 @@ test("shows that Rex's session-start text was sent", () => {
   expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✓ sent"] }]);
 });
 
+test("shows why Rex's session-start text wasn't sent", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("timed out");
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✗ timed out"] }]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
 
