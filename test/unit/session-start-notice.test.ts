@@ -12,6 +12,14 @@ test("shows that Rex's session-start text is waiting for the main agent's first 
   expect(feedback.messages).toEqual([{ status: "waiting" }]);
 });
 
+test("shows nothing outside Rex", () => {
+  const { sut, feedback } = makeSUT({ inside: false });
+
+  sut.show(true);
+
+  expect(feedback.messages).toEqual([]);
+});
+
 function makeSUT({ inside = true } = {}) {
   const environment = new EnvironmentStub(inside);
   const feedback = new FeedbackSpy();

@@ -8,6 +8,7 @@ export class SessionStartNotice {
   ) {}
 
   show(isMainAgent: boolean): void {
+    if (!this.environment.isInsideRex()) return;
     this.feedback.status("waiting");
   }
 }
