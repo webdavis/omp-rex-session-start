@@ -37,6 +37,15 @@ test("returns the output", async () => {
   expect(result).toMatchObject({ kind: "exited", output: "You're running in a Rex terminal.\n" });
 });
 
+test("reports a command omp killed for running too long as timed out", async () => {
+  const { sut, omp } = makeSUT();
+  omp.result = { stdout: "", stderr: "", code: -1, killed: true };
+
+  const result = await sut.run("rex", [], 1000);
+
+  expect(result).toEqual({ kind: "timed out" });
+});
+
 class OmpExecSpy {
   messages: { command: string; args: string[] }[] = [];
   timeouts: (number | undefined)[] = [];
