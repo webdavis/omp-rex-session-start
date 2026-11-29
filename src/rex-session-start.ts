@@ -1,0 +1,29 @@
+import type { ExtensionAPI, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import { CachedRex } from "./cached-rex.ts";
+import { CommandRex } from "./command-rex.ts";
+import { MainAgentBriefing } from "./main-agent-briefing.ts";
+import { OmpCommandRunner } from "./omp-command-runner.ts";
+import { OmpFeedback } from "./omp-feedback.ts";
+import { ProcessEnvironment } from "./process-environment.ts";
+import { RexAppNamingPreference } from "./rex-app-naming-preference.ts";
+import { SystemClock } from "./system-clock.ts";
+import { WarnOnceFeedback } from "./warn-once-feedback.ts";
+
+type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
+
+export function rexSessionStartWith(omp: Omp, variables: Record<string, string | undefined>): void {
+  let currentUI: Pick<ExtensionUIContext, "setStatus" | "notify">;
+  const runner = new OmpCommandRunner((command, args, options) => omp.exec(command, args, options));
+  const naming = new RexAppNamingPreference(runner);
+  const rex = new CachedRex(new CommandRex(runner, new ProcessEnvironment(variables), naming), new SystemClock());
+  const briefing = new MainAgentBriefing(rex, new WarnOnceFeedback(new OmpFeedback(() => currentUI)));
+
+  omp.on("before_agent_start", async (event, ctx) => {
+    currentUI = ctx.ui;
+    return { systemPrompt: await briefing.promptFor(event.systemPrompt, ctx.agent.kind === "main") };
+  });
+}
+
+export default function rexSessionStart(omp: ExtensionAPI): void {
+  rexSessionStartWith(omp, process.env);
+}
