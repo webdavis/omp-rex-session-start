@@ -20,6 +20,14 @@ test("shows nothing outside Rex", () => {
   expect(feedback.messages).toEqual([]);
 });
 
+test("shows nothing for a subagent", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.show(false);
+
+  expect(feedback.messages).toEqual([]);
+});
+
 function makeSUT({ inside = true } = {}) {
   const environment = new EnvironmentStub(inside);
   const feedback = new FeedbackSpy();
