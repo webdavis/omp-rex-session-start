@@ -74,6 +74,13 @@ test("reports a missing rex as rex not found", async () => {
   expect(await sut.ask()).toEqual({ kind: "failure", reason: "rex not found" });
 });
 
+test("reports rex taking too long as timed out", async () => {
+  const { sut, runner } = makeSUT();
+  runner.result = { kind: "timed out" };
+
+  expect(await sut.ask()).toEqual({ kind: "failure", reason: "timed out" });
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,

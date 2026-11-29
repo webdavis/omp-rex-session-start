@@ -1,4 +1,4 @@
-export type RexFailureReason = "rex not found" | "rex failed";
+export type RexFailureReason = "timed out" | "rex not found" | "rex failed";
 
 export type RexAnswer = { kind: "answer"; text: string } | { kind: "failure"; reason: RexFailureReason };
 
