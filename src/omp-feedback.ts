@@ -6,12 +6,17 @@ type FeedbackUI = Pick<ExtensionUIContext, "setStatus" | "notify">;
 
 const EXTENSION = "rex-session-start";
 
+function stateOf(outcome: Outcome): string {
+  if (outcome === "waiting") return "waiting for the first prompt…";
+  if (outcome === "sent") return "✓ sent";
+  return `✗ ${outcome}`;
+}
+
 export class OmpFeedback implements Feedback {
   constructor(private readonly currentUI: () => FeedbackUI) {}
 
   status(outcome: Outcome): void {
-    const state = outcome === "sent" ? "✓ sent" : `✗ ${outcome}`;
-    this.currentUI().setStatus(EXTENSION, `${EXTENSION}: ${state}`);
+    this.currentUI().setStatus(EXTENSION, `${EXTENSION}: ${stateOf(outcome)}`);
   }
 
   warn(reason: RexFailureReason): void {

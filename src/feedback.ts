@@ -1,6 +1,6 @@
 import type { RexFailureReason } from "./rex.ts";
 
-export type Outcome = "sent" | RexFailureReason;
+export type Outcome = "waiting" | "sent" | RexFailureReason;
 
 export interface Feedback {
   status(outcome: Outcome): void;
