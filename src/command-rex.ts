@@ -14,6 +14,7 @@ export class CommandRex implements Rex {
   ) {}
 
   async ask(): Promise<RexAnswer> {
+    if (!this.environment.isInsideRex()) return { kind: "outside" };
     const binDir = this.environment.rexBinDir();
     const rex = binDir ? `${binDir}/rex` : "rex";
     const agentsNameSessions = await this.naming.agentsNameSessions();

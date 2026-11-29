@@ -88,6 +88,12 @@ test("reports an error running rex as rex failed", async () => {
   expect(await sut.ask()).toEqual({ kind: "failure", reason: "rex failed" });
 });
 
+test("answers outside when omp runs outside Rex", async () => {
+  const { sut } = makeSUT({ inside: false });
+
+  expect(await sut.ask()).toEqual({ kind: "outside" });
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
