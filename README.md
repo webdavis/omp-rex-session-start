@@ -46,4 +46,5 @@ bun install
 bun run test     # every test, in milliseconds
 bun run check    # typecheck
 bun run format   # format with Prettier
+bun run verify   # tests, typecheck and format check
 ```
