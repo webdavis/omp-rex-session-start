@@ -51,4 +51,17 @@ bun run typechecker        # runs the TypeScript compiler's type-checker on the 
 bun run format             # formats with Prettier, rewriting the files
 bun run format:check       # checks the formatting without changing any file
 bun run verify             # runs what CI runs: the tests, the type-checker and the format check
+bun run workflows:check    # runs actionlint and zizmor on the GitHub Actions workflows
+```
+
+`workflows:check` needs `actionlint` and `zizmor`, which are separate programs, not dependencies. Install them with:
+
+```sh
+brew install actionlint zizmor
+```
+
+It also needs `gh` logged in, so zizmor can include the audits that call the GitHub API, as CI does. Log in with:
+
+```sh
+gh auth login
 ```
