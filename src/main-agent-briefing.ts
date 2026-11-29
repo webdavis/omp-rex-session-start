@@ -8,8 +8,9 @@ export class MainAgentBriefing implements Briefing {
     private readonly feedback: Feedback,
   ) {}
 
-  async promptFor(basePrompt: string | string[], _isMainAgent: boolean): Promise<string[]> {
+  async promptFor(basePrompt: string | string[], isMainAgent: boolean): Promise<string[]> {
     const prompt = [basePrompt].flat();
+    if (!isMainAgent) return prompt;
     const answer = await this.rex.ask();
     if (answer.kind === "failure") {
       this.feedback.status(answer.reason);

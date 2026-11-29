@@ -51,6 +51,12 @@ test("warns that Rex's session-start text couldn't be sent", async () => {
   expect(feedback.messages).toContainEqual({ warn: "timed out" });
 });
 
+test("leaves a subagent's prompt unchanged", async () => {
+  const { sut } = makeSUT(SENT);
+
+  expect(await sut.promptFor(["You are a subagent."], false)).toEqual(["You are a subagent."]);
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
