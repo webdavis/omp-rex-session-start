@@ -11,6 +11,8 @@ export class MainAgentBriefing implements Briefing {
   async promptFor(basePrompt: string | string[], _isMainAgent: boolean): Promise<string[]> {
     const prompt = [basePrompt].flat();
     const answer = await this.rex.ask();
-    return answer.kind === "answer" ? [...prompt, answer.text] : prompt;
+    if (answer.kind !== "answer") return prompt;
+    this.feedback.status("sent");
+    return [...prompt, answer.text];
   }
 }

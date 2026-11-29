@@ -20,6 +20,14 @@ test("keeps a prompt another extension made a single string whole", async () => 
   expect(await sut.promptFor("You are omp.", true)).toEqual(["You are omp.", SESSION_START]);
 });
 
+test("shows that Rex's session-start text was sent", async () => {
+  const { sut, feedback } = makeSUT(SENT);
+
+  await sut.promptFor(["You are omp."], true);
+
+  expect(feedback.messages).toEqual([{ status: "sent" }]);
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
