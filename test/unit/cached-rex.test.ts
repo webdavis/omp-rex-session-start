@@ -20,6 +20,15 @@ test("reuses rex's answer", async () => {
   expect(await sut.ask()).toEqual(SESSION_START);
 });
 
+test("doesn't ask rex again once it has answered", async () => {
+  const { sut, rex } = makeSUT([SESSION_START]);
+
+  await sut.ask();
+  await sut.ask();
+
+  expect(rex.asks).toBe(1);
+});
+
 class RexSpy implements Rex {
   asks = 0;
 
