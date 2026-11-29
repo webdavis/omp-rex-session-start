@@ -72,6 +72,14 @@ test("leaves the main agent's prompt unchanged outside Rex", async () => {
   expect(await sut.promptFor(["You are omp."], true)).toStrictEqual(["You are omp."]);
 });
 
+test("reports nothing outside Rex", async () => {
+  const { sut, feedback } = makeSUT(OUTSIDE);
+
+  await sut.promptFor(["You are omp."], true);
+
+  expect(feedback.messages).toEqual([]);
+});
+
 function makeSUT(answer: RexAnswer) {
   const rex = new RexSpy([answer]);
   const feedback = new FeedbackSpy();
