@@ -30,6 +30,14 @@ test("tells rex agents name sessions when the Rex app's setting is on", async ()
   expect(runner.messages[0]?.args).toContain("--feature-session-naming=true");
 });
 
+test("runs rex from Rex's bin folder when it's set", async () => {
+  const { sut, runner } = makeSUT({ binDir: "/opt/rex/bin" });
+
+  await sut.ask();
+
+  expect(runner.messages[0]?.command).toBe("/opt/rex/bin/rex");
+});
+
 class EnvironmentStub implements Environment {
   constructor(
     private readonly inside: boolean,
