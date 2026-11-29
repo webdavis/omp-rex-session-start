@@ -13,12 +13,22 @@ test("reads the Rex app's session naming setting", async () => {
   ]);
 });
 
+test("gives the Rex app's setting 1 second to be read", async () => {
+  const { sut, runner } = makeSUT();
+
+  await sut.agentsNameSessions();
+
+  expect(runner.timeouts).toEqual([1000]);
+});
+
 class CommandRunnerSpy implements CommandRunner {
   messages: { command: string; args: string[] }[] = [];
+  timeouts: number[] = [];
   result: CommandResult = { kind: "exited", code: 0, output: "" };
 
-  async run(command: string, args: string[], _timeoutMs: number): Promise<CommandResult> {
+  async run(command: string, args: string[], timeoutMs: number): Promise<CommandResult> {
     this.messages.push({ command, args });
+    this.timeouts.push(timeoutMs);
     return this.result;
   }
 }
