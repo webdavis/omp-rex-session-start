@@ -65,3 +65,14 @@ It also needs `gh` logged in, so zizmor can include the audits that call the Git
 ```sh
 gh auth login
 ```
+
+## Releasing
+
+1. Change `version` in `package.json` and merge the change to `main` in a pull request.
+2. Push a tag named `v` followed by that version. The tag publishes the package to npm and creates the GitHub release.
+
+```sh
+git switch main && git pull
+git tag -s v0.2.3 -m v0.2.3
+git push origin v0.2.3
+```
