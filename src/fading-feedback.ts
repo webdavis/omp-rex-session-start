@@ -4,6 +4,8 @@ import type { StatusClearer } from "./status-clearer.ts";
 import type { CancelTimer, Timer } from "./timer.ts";
 
 export class FadingFeedback implements Feedback {
+  private sentIsKnown = false;
+
   constructor(
     private readonly feedback: Feedback,
     private readonly clearer: StatusClearer,
@@ -12,8 +14,11 @@ export class FadingFeedback implements Feedback {
   ) {}
 
   status(outcome: Outcome): void {
+    if (outcome === "sent" && this.sentIsKnown) return;
     this.feedback.status(outcome);
-    if (outcome === "sent") this.timer.after(this.visibleMilliseconds, () => this.clearer.clear());
+    if (outcome !== "sent") return;
+    this.sentIsKnown = true;
+    this.timer.after(this.visibleMilliseconds, () => this.clearer.clear());
   }
 
   warn(reason: RexFailureReason): void {

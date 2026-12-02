@@ -38,6 +38,15 @@ test("clears a sent status after the visible time", () => {
   expect([timer.messages, clearer.messages]).toEqual([[{ after: VISIBLE_MILLISECONDS }], ["clear"]]);
 });
 
+test("shows nothing for a sent that follows a sent", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.status("sent");
+  sut.status("sent");
+
+  expect(feedback.messages).toEqual([{ status: "sent" }]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 
