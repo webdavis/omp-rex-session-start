@@ -13,6 +13,14 @@ test("init does not message its collaborators", () => {
   expect([feedback.messages, clearer.messages, timer.messages]).toEqual([[], [], []]);
 });
 
+test("passes a status through", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.status("waiting");
+
+  expect(feedback.messages).toEqual([{ status: "waiting" }]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 

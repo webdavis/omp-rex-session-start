@@ -11,7 +11,9 @@ export class FadingFeedback implements Feedback {
     private readonly visibleMilliseconds: number,
   ) {}
 
-  status(_outcome: Outcome): void {}
+  status(outcome: Outcome): void {
+    this.feedback.status(outcome);
+  }
 
   warn(_reason: RexFailureReason): void {}
 }
