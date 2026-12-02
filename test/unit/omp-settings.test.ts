@@ -11,6 +11,14 @@ test("the sent status is visible for 5 minutes when no time is set", async () =>
   expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(FIVE_MINUTES);
 });
 
+test("reads this plugin's settings for the project it is given", async () => {
+  const { sut, store } = makeSUT();
+
+  await sut.sentVisibleMilliseconds("/a/project");
+
+  expect(store.messages).toEqual([["@webdavis/omp-rex-session-start", "/a/project"]]);
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};
