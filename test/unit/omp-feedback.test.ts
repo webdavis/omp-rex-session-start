@@ -16,9 +16,7 @@ test("shows that Rex's session-start text is waiting for the first prompt", () =
 
   sut.status("waiting");
 
-  expect(ui.messages).toEqual([
-    { setStatus: ["rex-session-start", "rex-session-start: waiting for the first prompt…"] },
-  ]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex → 1st prompt"] }]);
 });
 
 test("shows why Rex's session-start text wasn't sent", () => {
