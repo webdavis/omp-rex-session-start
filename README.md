@@ -18,17 +18,31 @@ There's nothing to do. Inside a Rex pane, the main agent gets the text before it
 
 omp's status line shows how it's going:
 
-| Status                                             | Meaning                                                  |
-| -------------------------------------------------- | -------------------------------------------------------- |
-| `rex-session-start: waiting for the first prompt…` | omp sends Rex's session-start text with the first prompt |
-| `rex-session-start: ✓ sent`                        | The agent got Rex's session-start text                   |
-| `rex-session-start: ✗ timed out`                   | Rex didn't answer within a second                        |
-| `rex-session-start: ✗ rex not found`               | omp couldn't find the `rex` command                      |
-| `rex-session-start: ✗ rex failed`                  | Rex answered with an error or nothing                    |
+| Status                | Meaning                                                  |
+| --------------------- | -------------------------------------------------------- |
+| `rex → 1st prompt`    | omp sends Rex's session-start text with the first prompt |
+| `rex ✓ armed`         | The agent got Rex's session-start text                   |
+| `rex ✗ timed out`     | Rex didn't answer within a second                        |
+| `rex ✗ rex not found` | omp couldn't find the `rex` command                      |
+| `rex ✗ rex failed`    | Rex answered with an error or nothing                    |
+
+`rex ✓ armed` clears itself after 5 minutes. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
 
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
 Run `/rex-session-start` to see the text the agent was sent, or why none was, and whether session naming is on.
+
+## Settings
+
+| Setting          | Meaning                                        | Default |
+| ---------------- | ---------------------------------------------- | ------- |
+| `sentVisibleFor` | How many minutes `rex ✓ armed` stays on screen | `5`     |
+
+```sh
+omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2
+```
+
+A change applies once you start a new session or restart omp. A value that isn't a number above zero gives the default.
 
 ## Session naming
 
@@ -47,6 +61,7 @@ bun install                # installs the dependencies listed in package.json
 bun test                   # runs every test
 bun test test/unit         # runs only the isolated tests, which load nothing from omp
 bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
+bun test test/omp          # runs only the tests that load omp, against the settings saved in test/fixtures
 bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src/ and test/
 bun run format             # formats with Prettier, rewriting the files
 bun run format:check       # checks the formatting without changing any file
