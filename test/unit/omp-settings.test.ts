@@ -40,6 +40,13 @@ test("the sent status is visible for 5 minutes when the time that is set is not 
   expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(FIVE_MINUTES);
 });
 
+test("the sent status is visible for 5 minutes when omp's settings cannot be read", async () => {
+  const { sut, store } = makeSUT();
+  store.cannotBeRead();
+
+  expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(FIVE_MINUTES);
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};

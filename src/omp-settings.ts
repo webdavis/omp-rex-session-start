@@ -9,8 +9,12 @@ export class OmpSettings implements Settings {
   constructor(private readonly store: PluginSettingsStore) {}
 
   async sentVisibleMilliseconds(cwd: string): Promise<number> {
-    const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
-    const isUsable = typeof sentVisibleFor === "number" && sentVisibleFor > 0;
-    return isUsable ? sentVisibleFor * ONE_MINUTE : FIVE_MINUTES;
+    try {
+      const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
+      const isUsable = typeof sentVisibleFor === "number" && sentVisibleFor > 0;
+      return isUsable ? sentVisibleFor * ONE_MINUTE : FIVE_MINUTES;
+    } catch {
+      return FIVE_MINUTES;
+    }
   }
 }
