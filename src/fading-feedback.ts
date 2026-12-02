@@ -13,6 +13,7 @@ export class FadingFeedback implements Feedback {
 
   status(outcome: Outcome): void {
     this.feedback.status(outcome);
+    if (outcome === "sent") this.timer.after(this.visibleMilliseconds, () => this.clearer.clear());
   }
 
   warn(reason: RexFailureReason): void {

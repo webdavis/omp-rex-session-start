@@ -29,6 +29,15 @@ test("passes a warning through", () => {
   expect(feedback.messages).toEqual([{ warn: "timed out" }]);
 });
 
+test("clears a sent status after the visible time", () => {
+  const { sut, clearer, timer } = makeSUT();
+
+  sut.status("sent");
+  timer.elapse();
+
+  expect([timer.messages, clearer.messages]).toEqual([[{ after: VISIBLE_MILLISECONDS }], ["clear"]]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 
