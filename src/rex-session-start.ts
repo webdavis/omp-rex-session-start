@@ -1,7 +1,7 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { CachedRex } from "./cached-rex.ts";
 import { CommandRex } from "./command-rex.ts";
-import { CurrentUI } from "./current-ui.ts";
+import { CurrentContext } from "./current-context.ts";
 import { MainAgentBriefing } from "./main-agent-briefing.ts";
 import { OmpCommandRunner } from "./omp-command-runner.ts";
 import { OmpFeedback } from "./omp-feedback.ts";
@@ -15,24 +15,24 @@ import { WarnOnceFeedback } from "./warn-once-feedback.ts";
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
 
 export function rexSessionStartWith(omp: Omp, variables: Record<string, string | undefined>): void {
-  const ui = new CurrentUI();
+  const current = new CurrentContext();
   const runner = new OmpCommandRunner((command, args, options) => omp.exec(command, args, options));
   const environment = new ProcessEnvironment(variables);
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, environment, naming), new SystemClock());
-  const feedback = new WarnOnceFeedback(new OmpFeedback(ui.get));
+  const feedback = new WarnOnceFeedback(new OmpFeedback(() => current.get().ui));
   const briefing = new MainAgentBriefing(rex, feedback);
   const notice = new SessionStartNotice(environment, feedback);
   const command = new RexSessionStartCommand(rex, naming);
 
   omp.on(
     "session_start",
-    ui.tracking((_event, ctx) => notice.show(ctx.agent.kind === "main")),
+    current.tracking((_event, ctx) => notice.show(ctx.agent.kind === "main")),
   );
 
   omp.on(
     "before_agent_start",
-    ui.tracking(async (event, ctx) => ({
+    current.tracking(async (event, ctx) => ({
       systemPrompt: await briefing.promptFor(event.systemPrompt, ctx.agent.kind === "main"),
     })),
   );
