@@ -21,6 +21,14 @@ test("passes a status through", () => {
   expect(feedback.messages).toEqual([{ status: "waiting" }]);
 });
 
+test("passes a warning through", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.warn("timed out");
+
+  expect(feedback.messages).toEqual([{ warn: "timed out" }]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 
