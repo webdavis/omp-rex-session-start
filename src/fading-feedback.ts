@@ -16,9 +16,8 @@ export class FadingFeedback implements Feedback {
   status(outcome: Outcome): void {
     if (outcome === "sent" && this.sentIsKnown) return;
     this.feedback.status(outcome);
-    if (outcome !== "sent") return;
-    this.sentIsKnown = true;
-    this.timer.after(this.visibleMilliseconds, () => this.clearer.clear());
+    this.sentIsKnown = outcome === "sent";
+    if (this.sentIsKnown) this.timer.after(this.visibleMilliseconds, () => this.clearer.clear());
   }
 
   warn(reason: RexFailureReason): void {

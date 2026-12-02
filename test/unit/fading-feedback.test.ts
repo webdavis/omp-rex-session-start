@@ -47,6 +47,16 @@ test("shows nothing for a sent that follows a sent", () => {
   expect(feedback.messages).toEqual([{ status: "sent" }]);
 });
 
+test("shows a sent that follows a failure", () => {
+  const { sut, feedback } = makeSUT();
+
+  sut.status("sent");
+  sut.status("timed out");
+  sut.status("sent");
+
+  expect(feedback.messages).toEqual([{ status: "sent" }, { status: "timed out" }, { status: "sent" }]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 
