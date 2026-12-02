@@ -10,6 +10,6 @@ export class OmpSettings implements Settings {
 
   async sentVisibleMilliseconds(cwd: string): Promise<number> {
     const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
-    return sentVisibleFor === undefined ? FIVE_MINUTES : (sentVisibleFor as number) * ONE_MINUTE;
+    return typeof sentVisibleFor === "number" ? sentVisibleFor * ONE_MINUTE : FIVE_MINUTES;
   }
 }
