@@ -1,0 +1,53 @@
+import { expect, test } from "bun:test";
+import { FadingFeedback } from "../../src/fading-feedback.ts";
+import type { StatusClearer } from "../../src/status-clearer.ts";
+import type { CancelTimer, Timer } from "../../src/timer.ts";
+import { FeedbackSpy } from "../helpers/feedback-spy.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+const VISIBLE_MILLISECONDS = 300_000;
+
+test("init does not message its collaborators", () => {
+  const { feedback, clearer, timer } = makeSUT();
+
+  expect([feedback.messages, clearer.messages, timer.messages]).toEqual([[], [], []]);
+});
+
+class StatusClearerSpy implements StatusClearer {
+  messages: string[] = [];
+
+  clear(): void {
+    this.messages.push("clear");
+  }
+}
+
+class TimerSpy implements Timer {
+  messages: ({ after: number } | "cancel")[] = [];
+  private pending: (() => void) | undefined;
+
+  after(milliseconds: number, run: () => void): CancelTimer {
+    this.messages.push({ after: milliseconds });
+    this.pending = run;
+    return () => {
+      this.messages.push("cancel");
+      this.pending = undefined;
+    };
+  }
+
+  elapse(): void {
+    this.pending?.();
+    this.pending = undefined;
+  }
+}
+
+function makeSUT() {
+  const feedback = new FeedbackSpy();
+  const clearer = new StatusClearerSpy();
+  const timer = new TimerSpy();
+  const sut = new FadingFeedback(feedback, clearer, timer, VISIBLE_MILLISECONDS);
+  trackForMemoryLeaks(sut, "FadingFeedback");
+  trackForMemoryLeaks(feedback, "FeedbackSpy");
+  trackForMemoryLeaks(clearer, "StatusClearerSpy");
+  trackForMemoryLeaks(timer, "TimerSpy");
+  return { sut, feedback, clearer, timer };
+}
