@@ -7,7 +7,8 @@ export class OmpTimer implements Timer {
   constructor(private readonly currentTimers: () => OmpTimers) {}
 
   after(milliseconds: number, run: () => void): CancelTimer {
-    this.currentTimers().setTimeout(run, milliseconds);
-    return () => {};
+    const timers = this.currentTimers();
+    const timer = timers.setTimeout(run, milliseconds);
+    return () => timers.clearTimer(timer);
   }
 }

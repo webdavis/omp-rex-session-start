@@ -15,6 +15,15 @@ test("runs after the delay, on omp's timer", () => {
   expect([timers.messages, ran]).toEqual([[{ setTimeout: 300_000 }], true]);
 });
 
+test("cancels the timer it set", () => {
+  const { sut, timers } = makeSUT();
+
+  const cancel = sut.after(300_000, () => {});
+  cancel();
+
+  expect(timers.messages).toEqual([{ setTimeout: 300_000 }, "clears the timer it set"]);
+});
+
 type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
 type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
 
