@@ -19,6 +19,13 @@ test("reads this plugin's settings for the project it is given", async () => {
   expect(store.messages).toEqual([["@webdavis/omp-rex-session-start", "/a/project"]]);
 });
 
+test("the sent status is visible for the minutes that are set", async () => {
+  const { sut, store } = makeSUT();
+  store.holds({ sentVisibleFor: 2 });
+
+  expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(120_000);
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};
