@@ -37,6 +37,14 @@ test("warns that Rex's session-start text couldn't be sent, with the reason", ()
   ]);
 });
 
+test("clears its status", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.clear();
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", undefined] }]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
 

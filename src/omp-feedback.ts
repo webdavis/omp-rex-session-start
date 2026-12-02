@@ -1,6 +1,7 @@
 import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import type { Feedback, Outcome } from "./feedback.ts";
 import type { RexFailureReason } from "./rex.ts";
+import type { StatusClearer } from "./status-clearer.ts";
 
 type FeedbackUI = Pick<ExtensionUIContext, "setStatus" | "notify">;
 
@@ -12,11 +13,15 @@ function textOf(outcome: Outcome): string {
   return `rex ✗ ${outcome}`;
 }
 
-export class OmpFeedback implements Feedback {
+export class OmpFeedback implements Feedback, StatusClearer {
   constructor(private readonly currentUI: () => FeedbackUI) {}
 
   status(outcome: Outcome): void {
     this.currentUI().setStatus(EXTENSION, textOf(outcome));
+  }
+
+  clear(): void {
+    this.currentUI().setStatus(EXTENSION, undefined);
   }
 
   warn(reason: RexFailureReason): void {
