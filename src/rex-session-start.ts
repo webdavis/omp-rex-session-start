@@ -2,9 +2,13 @@ import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { CachedRex } from "./cached-rex.ts";
 import { CommandRex } from "./command-rex.ts";
 import { CurrentContext } from "./current-context.ts";
+import { FadingFeedback } from "./fading-feedback.ts";
 import { MainAgentBriefing } from "./main-agent-briefing.ts";
 import { OmpCommandRunner } from "./omp-command-runner.ts";
 import { OmpFeedback } from "./omp-feedback.ts";
+import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
+import { OmpSettings } from "./omp-settings.ts";
+import { OmpTimer } from "./omp-timer.ts";
 import { ProcessEnvironment } from "./process-environment.ts";
 import { RexAppNamingPreference } from "./rex-app-naming-preference.ts";
 import { RexSessionStartCommand } from "./rex-session-start-command.ts";
@@ -14,13 +18,19 @@ import { WarnOnceFeedback } from "./warn-once-feedback.ts";
 
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
 
-export function rexSessionStartWith(omp: Omp, variables: Record<string, string | undefined>): void {
+export function rexSessionStartWith(
+  omp: Omp,
+  variables: Record<string, string | undefined>,
+  sentVisibleMilliseconds: number,
+): void {
   const current = new CurrentContext();
   const runner = new OmpCommandRunner((command, args, options) => omp.exec(command, args, options));
   const environment = new ProcessEnvironment(variables);
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, environment, naming), new SystemClock());
-  const feedback = new WarnOnceFeedback(new OmpFeedback(() => current.get().ui));
+  const status = new OmpFeedback(() => current.get().ui);
+  const timer = new OmpTimer(current.get);
+  const feedback = new WarnOnceFeedback(new FadingFeedback(status, status, timer, sentVisibleMilliseconds));
   const briefing = new MainAgentBriefing(rex, feedback);
   const notice = new SessionStartNotice(environment, feedback);
   const command = new RexSessionStartCommand(rex, naming);
@@ -43,6 +53,7 @@ export function rexSessionStartWith(omp: Omp, variables: Record<string, string |
   });
 }
 
-export default function rexSessionStart(omp: ExtensionAPI): void {
-  rexSessionStartWith(omp, process.env);
+export default async function rexSessionStart(omp: ExtensionAPI): Promise<void> {
+  const settings = new OmpSettings(new OmpPluginSettingsStore());
+  rexSessionStartWith(omp, process.env, await settings.sentVisibleMilliseconds(process.cwd()));
 }

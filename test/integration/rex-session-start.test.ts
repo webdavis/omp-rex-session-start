@@ -5,6 +5,7 @@ import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START = "You're running in a Rex terminal.\n";
 const INSIDE_REX = { REX_BLOCK: "block:01a1", REX_BIN_DIR: "/opt/rex/bin" };
+const SENT_VISIBLE_MILLISECONDS = 300_000;
 
 test("sends Rex's session-start text to the main agent inside Rex", async () => {
   const { omp } = makeSUT(INSIDE_REX);
@@ -47,6 +48,15 @@ test("replaces the waiting status with the sent status on the first prompt", asy
   expect(omp.statuses).toEqual(["rex → 1st prompt", "rex ✓ armed"]);
 });
 
+test("clears the sent status once it has been visible for the set time", async () => {
+  const { omp } = makeSUT(INSIDE_REX);
+
+  await omp.startMainAgent(["You are omp."]);
+  omp.elapse(SENT_VISIBLE_MILLISECONDS);
+
+  expect(omp.statuses).toStrictEqual(["rex ✓ armed", undefined]);
+});
+
 class OmpFake {
   ran: string[] = [];
   notifications: string[] = [];
@@ -54,6 +64,7 @@ class OmpFake {
   private sessionStart: ((event: never, ctx: never) => unknown) | undefined;
   private beforeAgentStart: ((event: never, ctx: never) => unknown) | undefined;
   private readonly commands = new Map<string, (args: string, ctx: never) => Promise<void>>();
+  private readonly timers: { milliseconds: number | undefined; run: () => void }[] = [];
   private readonly ui = {
     setStatus: (_key: string, text: string | undefined) => {
       this.statuses.push(text);
@@ -61,6 +72,13 @@ class OmpFake {
     notify: (message: string) => {
       this.notifications.push(message);
     },
+  };
+  private readonly context = {
+    ui: this.ui,
+    setTimeout: (run: () => void, milliseconds?: number) => {
+      this.timers.push({ milliseconds, run });
+    },
+    clearTimer: () => {},
   };
 
   exec = async (command: string, _args: string[], _options?: ExecOptions): Promise<ExecResult> => {
@@ -79,21 +97,25 @@ class OmpFake {
   };
 
   startSession(kind: "main" | "sub" = "main"): unknown {
-    return this.sessionStart?.({ type: "session_start" } as never, { agent: { kind }, ui: this.ui } as never);
+    return this.sessionStart?.({ type: "session_start" } as never, { agent: { kind }, ...this.context } as never);
   }
 
   startMainAgent(systemPrompt: string[]): unknown {
-    return this.beforeAgentStart!({ systemPrompt } as never, { agent: { kind: "main" }, ui: this.ui } as never);
+    return this.beforeAgentStart!({ systemPrompt } as never, { agent: { kind: "main" }, ...this.context } as never);
   }
 
   runCommand(name: string): Promise<void> {
     return this.commands.get(name)!("", { ui: this.ui } as never);
   }
+
+  elapse(milliseconds: number): void {
+    for (const timer of this.timers) if (timer.milliseconds === milliseconds) timer.run();
+  }
 }
 
 function makeSUT(variables: Record<string, string | undefined>) {
   const omp = new OmpFake();
-  rexSessionStartWith(omp, variables);
+  rexSessionStartWith(omp, variables, SENT_VISIBLE_MILLISECONDS);
   trackForMemoryLeaks(omp, "OmpFake");
   return { omp };
 }

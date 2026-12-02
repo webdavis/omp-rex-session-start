@@ -1,6 +1,6 @@
 import type { ExtensionContext, ExtensionHandler } from "@oh-my-pi/pi-coding-agent";
 
-type Context = Pick<ExtensionContext, "ui">;
+type Context = Pick<ExtensionContext, "ui" | "setTimeout" | "clearTimer">;
 
 export class CurrentContext {
   private context: Context | undefined;
