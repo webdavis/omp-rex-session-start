@@ -24,7 +24,7 @@ test("shows why Rex's session-start text wasn't sent", () => {
 
   sut.status("timed out");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✗ timed out"] }]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex ✗ timed out"] }]);
 });
 
 test("warns that Rex's session-start text couldn't be sent, with the reason", () => {
