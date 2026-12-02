@@ -1,0 +1,40 @@
+import { expect, test } from "bun:test";
+import { OmpSettings } from "../../src/omp-settings.ts";
+import type { PluginSettingsStore } from "../../src/plugin-settings-store.ts";
+import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+const FIVE_MINUTES = 300_000;
+
+test("the sent status is visible for 5 minutes when no time is set", async () => {
+  const { sut } = makeSUT();
+
+  expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(FIVE_MINUTES);
+});
+
+class PluginSettingsStoreSpy implements PluginSettingsStore {
+  readonly messages: string[][] = [];
+  private stored: Record<string, unknown> = {};
+  private unreadable = false;
+
+  async read(plugin: string, cwd: string): Promise<Record<string, unknown>> {
+    this.messages.push([plugin, cwd]);
+    if (this.unreadable) throw new Error("omp's settings cannot be read");
+    return this.stored;
+  }
+
+  holds(settings: Record<string, unknown>): void {
+    this.stored = settings;
+  }
+
+  cannotBeRead(): void {
+    this.unreadable = true;
+  }
+}
+
+function makeSUT() {
+  const store = new PluginSettingsStoreSpy();
+  const sut = new OmpSettings(store);
+  trackForMemoryLeaks(sut, "OmpSettings");
+  trackForMemoryLeaks(store, "PluginSettingsStoreSpy");
+  return { sut, store };
+}
