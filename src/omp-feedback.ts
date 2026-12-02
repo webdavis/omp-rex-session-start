@@ -8,7 +8,7 @@ const EXTENSION = "rex-session-start";
 
 function textOf(outcome: Outcome): string {
   if (outcome === "waiting") return "rex → 1st prompt";
-  if (outcome === "sent") return `${EXTENSION}: ✓ sent`;
+  if (outcome === "sent") return "rex ✓ armed";
   return `${EXTENSION}: ✗ ${outcome}`;
 }
 

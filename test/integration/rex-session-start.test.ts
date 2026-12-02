@@ -44,7 +44,7 @@ test("replaces the waiting status with the sent status on the first prompt", asy
   await omp.startSession();
   await omp.startMainAgent(["You are omp."]);
 
-  expect(omp.statuses).toEqual(["rex → 1st prompt", "rex-session-start: ✓ sent"]);
+  expect(omp.statuses).toEqual(["rex → 1st prompt", "rex ✓ armed"]);
 });
 
 class OmpFake {
