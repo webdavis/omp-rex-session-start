@@ -57,6 +57,15 @@ test("shows a sent that follows a failure", () => {
   expect(feedback.messages).toEqual([{ status: "sent" }, { status: "timed out" }, { status: "sent" }]);
 });
 
+test("cancels the pending clear when a failure follows a sent", () => {
+  const { sut, timer } = makeSUT();
+
+  sut.status("sent");
+  sut.status("timed out");
+
+  expect(timer.messages).toEqual([{ after: VISIBLE_MILLISECONDS }, "cancel"]);
+});
+
 class StatusClearerSpy implements StatusClearer {
   messages: string[] = [];
 
