@@ -78,6 +78,13 @@ test("the failed text is the one that is set", async () => {
   expect((await sut.statusTexts("/a/project")).failed).toBe("rex down:");
 });
 
+test("a status text that is not text gives its default", async () => {
+  const { sut, store } = makeSUT();
+  store.holds({ sentText: 5 });
+
+  expect((await sut.statusTexts("/a/project")).sent).toBe("rex ✓ armed");
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};
