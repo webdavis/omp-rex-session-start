@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { SystemClock } from "../../../src/session-start/system-clock.ts";
+import { SystemClock } from "../../../src/rex/system-clock.ts";
 import { trackForMemoryLeaks } from "../../helpers/track-for-memory-leaks.ts";
 
 test("gives the current time in milliseconds", () => {

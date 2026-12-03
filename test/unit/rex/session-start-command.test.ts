@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { sessionStartCommandFor } from "../../../src/session-start/session-start-command.ts";
+import { sessionStartCommandFor } from "../../../src/rex/session-start-command.ts";
 
 test("asks rex for its omp session-start text", () => {
   const { command, args } = sessionStartCommandFor(undefined, false);

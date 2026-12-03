@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { RexAnswer } from "../../../src/session-start/rex-answer.ts";
+import type { RexAnswer } from "../../../src/rex/rex-answer.ts";
 import { RexSessionStartCommand } from "../../../src/command/rex-session-start-command.ts";
 import { NamingPreferenceStub } from "../../helpers/naming-preference-stub.ts";
 import { RexSpy } from "../../helpers/rex-spy.ts";

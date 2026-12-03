@@ -1,4 +1,4 @@
-import type { Outcome } from "../session-start/outcome.ts";
+import type { Outcome } from "../briefing/outcome.ts";
 
 export type StatusChange = { kind: "ignore" } | { kind: "replace"; hideAfterMilliseconds: number | undefined };
 

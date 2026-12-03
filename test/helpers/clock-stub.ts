@@ -1,4 +1,4 @@
-import type { Clock } from "../../src/session-start/clock.ts";
+import type { Clock } from "../../src/rex/clock.ts";
 
 export class ClockStub implements Clock {
   time = 0;

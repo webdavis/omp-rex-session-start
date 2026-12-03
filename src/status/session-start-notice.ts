@@ -1,5 +1,5 @@
-import type { Environment } from "../session-start/environment.ts";
-import type { Feedback } from "../session-start/feedback.ts";
+import type { Environment } from "../rex/environment.ts";
+import type { Feedback } from "../briefing/feedback.ts";
 
 export class SessionStartNotice {
   constructor(

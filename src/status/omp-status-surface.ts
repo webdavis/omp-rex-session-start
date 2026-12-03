@@ -1,5 +1,5 @@
 import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
-import { EXTENSION } from "../session-start/answer-wording.ts";
+import { EXTENSION } from "../briefing/answer-wording.ts";
 import type { StatusPiece } from "./status-pieces.ts";
 import type { StatusSurface } from "./status-surface.ts";
 

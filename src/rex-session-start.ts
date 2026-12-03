@@ -1,20 +1,20 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import { EXTENSION } from "./session-start/answer-wording.ts";
-import { CachedRex } from "./session-start/cached-rex.ts";
-import { CommandRex } from "./session-start/command-rex.ts";
+import { EXTENSION } from "./briefing/answer-wording.ts";
+import { CachedRex } from "./rex/cached-rex.ts";
+import { CommandRex } from "./rex/command-rex.ts";
 import { CurrentContext } from "./current-context.ts";
-import { MainAgentBriefing } from "./session-start/main-agent-briefing.ts";
-import { OmpCommandRunner } from "./session-start/omp-command-runner.ts";
+import { MainAgentBriefing } from "./briefing/main-agent-briefing.ts";
+import { OmpCommandRunner } from "./rex/omp-command-runner.ts";
 import { OmpStatusSurface } from "./status/omp-status-surface.ts";
 import { OmpPluginSettingsStore } from "./settings/omp-plugin-settings-store.ts";
 import { OmpSettings } from "./settings/omp-settings.ts";
 import { OmpTimer } from "./status/omp-timer.ts";
-import { ProcessEnvironment } from "./session-start/process-environment.ts";
-import { RexAppNamingPreference } from "./naming/rex-app-naming-preference.ts";
+import { ProcessEnvironment } from "./rex/process-environment.ts";
+import { RexAppNamingPreference } from "./rex/rex-app-naming-preference.ts";
 import { RexSessionStartCommand } from "./command/rex-session-start-command.ts";
 import type { StatusTexts } from "./status/status-texts.ts";
 import { SessionStartNotice } from "./status/session-start-notice.ts";
-import { SystemClock } from "./session-start/system-clock.ts";
+import { SystemClock } from "./rex/system-clock.ts";
 import { TimedFeedback } from "./status/timed-feedback.ts";
 
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
