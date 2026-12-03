@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpFeedback } from "../../src/omp-feedback.ts";
+import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("shows that Rex's session-start text was sent", () => {
@@ -59,7 +60,7 @@ class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
 
 function makeSUT() {
   const ui = new UISpy();
-  const sut = new OmpFeedback(() => ui);
+  const sut = new OmpFeedback(() => ui, DEFAULT_STATUS_TEXTS);
   trackForMemoryLeaks(sut, "OmpFeedback");
   trackForMemoryLeaks(ui, "UISpy");
   return { sut, ui };
