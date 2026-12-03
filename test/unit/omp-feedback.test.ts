@@ -1,9 +1,7 @@
 import { expect, test } from "bun:test";
 import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
-import { FadingFeedback } from "../../src/fading-feedback.ts";
 import { OmpFeedback } from "../../src/omp-feedback.ts";
 import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
-import { WarnOnceFeedback } from "../../src/warn-once-feedback.ts";
 import { TimerSpy } from "../helpers/timer-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
@@ -130,8 +128,7 @@ class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
 function makeSUT(texts = DEFAULT_STATUS_TEXTS) {
   const ui = new UISpy();
   const timer = new TimerSpy();
-  const status = new OmpFeedback(() => ui, texts);
-  const sut = new WarnOnceFeedback(new FadingFeedback(status, status, timer, VISIBLE_MILLISECONDS));
+  const sut = new OmpFeedback(() => ui, texts, timer, VISIBLE_MILLISECONDS);
   trackForMemoryLeaks(sut, "OmpFeedback");
   trackForMemoryLeaks(ui, "UISpy");
   trackForMemoryLeaks(timer, "TimerSpy");

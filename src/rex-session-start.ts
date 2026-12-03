@@ -2,7 +2,6 @@ import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
 import { CachedRex } from "./cached-rex.ts";
 import { CommandRex } from "./command-rex.ts";
 import { CurrentContext } from "./current-context.ts";
-import { FadingFeedback } from "./fading-feedback.ts";
 import { MainAgentBriefing } from "./main-agent-briefing.ts";
 import { OmpCommandRunner } from "./omp-command-runner.ts";
 import { OmpFeedback } from "./omp-feedback.ts";
@@ -15,7 +14,6 @@ import { RexSessionStartCommand } from "./rex-session-start-command.ts";
 import type { StatusTexts } from "./status-texts.ts";
 import { SessionStartNotice } from "./session-start-notice.ts";
 import { SystemClock } from "./system-clock.ts";
-import { WarnOnceFeedback } from "./warn-once-feedback.ts";
 
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
 
@@ -30,9 +28,7 @@ export function rexSessionStartWith(
   const environment = new ProcessEnvironment(variables);
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, environment, naming), new SystemClock());
-  const status = new OmpFeedback(() => current.get().ui, texts);
-  const timer = new OmpTimer(current.get);
-  const feedback = new WarnOnceFeedback(new FadingFeedback(status, status, timer, sentVisibleMilliseconds));
+  const feedback = new OmpFeedback(() => current.get().ui, texts, new OmpTimer(current.get), sentVisibleMilliseconds);
   const briefing = new MainAgentBriefing(rex, feedback);
   const notice = new SessionStartNotice(environment, feedback);
   const command = new RexSessionStartCommand(rex, naming);
