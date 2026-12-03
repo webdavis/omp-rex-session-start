@@ -35,6 +35,7 @@ export class OmpFeedback implements Feedback, StatusClearer {
   private labelMutedAndStateIn(color: string, text: string): string {
     const { theme } = this.currentUI();
     const space = text.indexOf(" ");
+    if (space < 0) return theme.fg(color, text);
     return `${theme.fg("muted", text.slice(0, space))} ${theme.fg(color, text.slice(space + 1))}`;
   }
 }

@@ -46,6 +46,14 @@ test("clears its status", () => {
   expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", undefined] }]);
 });
 
+test("colors a sent text of one word whole", () => {
+  const { sut, ui } = makeSUT({ ...DEFAULT_STATUS_TEXTS, sent: "armed" });
+
+  sut.status("sent");
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<success>armed</success>"] }]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
   theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
@@ -59,9 +67,9 @@ class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   }
 }
 
-function makeSUT() {
+function makeSUT(texts = DEFAULT_STATUS_TEXTS) {
   const ui = new UISpy();
-  const sut = new OmpFeedback(() => ui, DEFAULT_STATUS_TEXTS);
+  const sut = new OmpFeedback(() => ui, texts);
   trackForMemoryLeaks(sut, "OmpFeedback");
   trackForMemoryLeaks(ui, "UISpy");
   return { sut, ui };
