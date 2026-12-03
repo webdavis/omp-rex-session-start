@@ -122,6 +122,21 @@ test("keeps a failure that follows a sent visible after the visible time", () =>
   expect(ui.messages).toEqual([SENT, TIMED_OUT]);
 });
 
+test("warns once when a second failure follows the first", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("timed out");
+  sut.warn("timed out");
+  sut.status("rex failed");
+  sut.warn("rex failed");
+
+  expect(ui.messages).toEqual([
+    TIMED_OUT,
+    WARNED,
+    { setStatus: ["rex-session-start", "<muted>rex</muted> <error>✗ rex failed</error>"] },
+  ]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
   theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
