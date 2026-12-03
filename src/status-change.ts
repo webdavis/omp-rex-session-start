@@ -1,4 +1,4 @@
-import type { Outcome } from "./feedback.ts";
+import type { Outcome } from "./outcome.ts";
 
 export type StatusChange = { kind: "ignore" } | { kind: "replace"; hideAfterMilliseconds: number | undefined };
 

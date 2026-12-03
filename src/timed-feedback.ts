@@ -1,5 +1,6 @@
 import { wordingOf } from "./answer-wording.ts";
-import type { Feedback, Outcome } from "./feedback.ts";
+import type { Feedback } from "./feedback.ts";
+import type { Outcome } from "./outcome.ts";
 import type { RexFailureReason } from "./rex-answer.ts";
 import { statusChangeFor } from "./status-change.ts";
 import { statusPiecesOf } from "./status-pieces.ts";

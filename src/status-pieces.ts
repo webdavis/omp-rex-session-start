@@ -1,4 +1,4 @@
-import type { Outcome } from "./feedback.ts";
+import type { Outcome } from "./outcome.ts";
 import type { StatusTexts } from "./status-texts.ts";
 
 export type Tone = "muted" | "success" | "error";
