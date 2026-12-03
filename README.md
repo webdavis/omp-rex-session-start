@@ -16,7 +16,7 @@ Restart omp after the install.
 
 There's nothing to do. Inside a Rex pane, the main agent gets the text before its first reply. Subagents don't. Outside Rex, the extension does nothing.
 
-omp's status line shows how it's going:
+omp's status line shows how it's going. These are the default texts, which [Settings](#settings) can change:
 
 | Status                | Meaning                                                  |
 | --------------------- | -------------------------------------------------------- |
@@ -34,15 +34,18 @@ Run `/rex-session-start` to see the text the agent was sent, or why none was, an
 
 ## Settings
 
-| Setting          | Meaning                                        | Default |
-| ---------------- | ---------------------------------------------- | ------- |
-| `sentVisibleFor` | How many minutes `rex ✓ armed` stays on screen | `5`     |
+| Setting          | Meaning                                               | Default            |
+| ---------------- | ----------------------------------------------------- | ------------------ |
+| `waitingText`    | The status shown until your first prompt              | `rex → 1st prompt` |
+| `sentText`       | The status shown once the agent got the text          | `rex ✓ armed`      |
+| `failedText`     | The status shown on a failure, followed by the reason | `rex ✗`            |
+| `sentVisibleFor` | How many minutes the sent status stays on screen      | `5`                |
 
 ```sh
 omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2
 ```
 
-A change applies once you start a new session or restart omp. A value that isn't a number above zero gives the default.
+A change applies once you start a new session or restart omp. A time that isn't a number above zero gives the default, and so does a blank status text.
 
 ## Session naming
 
