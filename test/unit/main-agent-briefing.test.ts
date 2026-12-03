@@ -6,7 +6,7 @@ import { RexSpy } from "../helpers/rex-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START = "You're running in a Rex terminal.\n";
-const SENT: RexAnswer = { kind: "answer", text: SESSION_START };
+const SENT: RexAnswer = { kind: "answer", text: SESSION_START, agentsNameSessions: false };
 const TIMED_OUT: RexAnswer = { kind: "failure", reason: "timed out" };
 const OUTSIDE: RexAnswer = { kind: "outside" };
 

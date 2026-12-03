@@ -5,7 +5,11 @@ import type { RexAnswer } from "../../src/rex.ts";
 import { RexSpy } from "../helpers/rex-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
-const SESSION_START: RexAnswer = { kind: "answer", text: "You're running in a Rex terminal.\n" };
+const SESSION_START: RexAnswer = {
+  kind: "answer",
+  text: "You're running in a Rex terminal.\n",
+  agentsNameSessions: false,
+};
 const TIMED_OUT: RexAnswer = { kind: "failure", reason: "timed out" };
 const ONE_MINUTE_MS = 60_000;
 

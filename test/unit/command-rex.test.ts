@@ -46,11 +46,15 @@ test("gives rex 1 second to answer", async () => {
   expect(runner.timeouts).toEqual([1000]);
 });
 
-test("answers with rex's session-start text", async () => {
-  const { sut, runner } = makeSUT();
+test("answers with rex's session-start text and the session naming it was made with", async () => {
+  const { sut, runner } = makeSUT({ agentsNameSessions: true });
   runner.result = { kind: "exited", code: 0, output: "You're running in a Rex terminal.\n" };
 
-  expect(await sut.ask()).toEqual({ kind: "answer", text: "You're running in a Rex terminal.\n" });
+  expect(await sut.ask()).toEqual({
+    kind: "answer",
+    text: "You're running in a Rex terminal.\n",
+    agentsNameSessions: true,
+  });
 });
 
 test("reports rex exiting with an error as rex failed", async () => {

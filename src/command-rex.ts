@@ -24,7 +24,7 @@ export class CommandRex implements Rex {
       REX_TIMEOUT_MS,
     );
     if (result.kind === "exited" && result.code === 0 && result.output.trim()) {
-      return { kind: "answer", text: result.output };
+      return { kind: "answer", text: result.output, agentsNameSessions };
     }
     if (result.kind === "not found") return { kind: "failure", reason: "rex not found" };
     if (result.kind === "timed out") return { kind: "failure", reason: "timed out" };
