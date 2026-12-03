@@ -1,7 +1,7 @@
 import type { Clock } from "./clock.ts";
-import type { Rex, RexAnswer } from "./rex.ts";
-
-const RETRY_AFTER_FAILURE_MS = 60_000;
+import { mayAskAgain } from "./may-ask-again.ts";
+import type { Rex } from "./rex.ts";
+import type { RexAnswer } from "./rex-answer.ts";
 
 export class CachedRex implements Rex {
   private answer: RexAnswer | undefined;
@@ -13,14 +13,10 @@ export class CachedRex implements Rex {
   ) {}
 
   async ask(): Promise<RexAnswer> {
-    if (!this.answer || this.failureHasExpired()) {
+    if (!this.answer || mayAskAgain(this.answer, this.answeredAt, this.clock.now())) {
       this.answer = await this.rex.ask();
       this.answeredAt = this.clock.now();
     }
     return this.answer;
-  }
-
-  private failureHasExpired(): boolean {
-    return this.answer?.kind === "failure" && this.clock.now() - this.answeredAt >= RETRY_AFTER_FAILURE_MS;
   }
 }

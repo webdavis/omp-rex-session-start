@@ -1,11 +1,11 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+import { EXTENSION } from "./answer-wording.ts";
 import { CachedRex } from "./cached-rex.ts";
 import { CommandRex } from "./command-rex.ts";
 import { CurrentContext } from "./current-context.ts";
-import { FadingFeedback } from "./fading-feedback.ts";
 import { MainAgentBriefing } from "./main-agent-briefing.ts";
 import { OmpCommandRunner } from "./omp-command-runner.ts";
-import { OmpFeedback } from "./omp-feedback.ts";
+import { OmpStatusSurface } from "./omp-status-surface.ts";
 import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
 import { OmpSettings } from "./omp-settings.ts";
 import { OmpTimer } from "./omp-timer.ts";
@@ -15,7 +15,7 @@ import { RexSessionStartCommand } from "./rex-session-start-command.ts";
 import type { StatusTexts } from "./status-texts.ts";
 import { SessionStartNotice } from "./session-start-notice.ts";
 import { SystemClock } from "./system-clock.ts";
-import { WarnOnceFeedback } from "./warn-once-feedback.ts";
+import { TimedFeedback } from "./timed-feedback.ts";
 
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
 
@@ -30,9 +30,12 @@ export function rexSessionStartWith(
   const environment = new ProcessEnvironment(variables);
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, environment, naming), new SystemClock());
-  const status = new OmpFeedback(() => current.get().ui, texts);
-  const timer = new OmpTimer(current.get);
-  const feedback = new WarnOnceFeedback(new FadingFeedback(status, status, timer, sentVisibleMilliseconds));
+  const feedback = new TimedFeedback(
+    new OmpStatusSurface(() => current.get().ui),
+    texts,
+    new OmpTimer(current.get),
+    sentVisibleMilliseconds,
+  );
   const briefing = new MainAgentBriefing(rex, feedback);
   const notice = new SessionStartNotice(environment, feedback);
   const command = new RexSessionStartCommand(rex, naming);
@@ -49,14 +52,15 @@ export function rexSessionStartWith(
     })),
   );
 
-  omp.registerCommand("rex-session-start", {
+  omp.registerCommand(EXTENSION, {
     description: "Show the session-start text Rex sent the agent, and whether session naming is on",
     handler: async (_args, ctx) => ctx.ui.notify(await command.text(), "info"),
   });
 }
 
 export default async function rexSessionStart(omp: ExtensionAPI): Promise<void> {
-  const settings = new OmpSettings(new OmpPluginSettingsStore());
-  const cwd = process.cwd();
-  rexSessionStartWith(omp, process.env, await settings.sentVisibleMilliseconds(cwd), await settings.statusTexts(cwd));
+  const { sentVisibleMilliseconds, statusTexts } = await new OmpSettings(new OmpPluginSettingsStore()).resolve(
+    process.cwd(),
+  );
+  rexSessionStartWith(omp, process.env, sentVisibleMilliseconds, statusTexts);
 }

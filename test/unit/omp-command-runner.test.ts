@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { ExecOptions, ExecResult } from "@oh-my-pi/pi-coding-agent";
 import { OmpCommandRunner } from "../../src/omp-command-runner.ts";
+import { OmpExecSpy } from "../helpers/omp-exec-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("passes the command and its arguments to omp", async () => {
@@ -63,20 +63,6 @@ test("reports any other error from omp as failed", async () => {
 
   expect(result).toEqual({ kind: "failed" });
 });
-
-class OmpExecSpy {
-  messages: { command: string; args: string[] }[] = [];
-  timeouts: (number | undefined)[] = [];
-  result: ExecResult = { stdout: "", stderr: "", code: 0, killed: false };
-  error: Error | undefined;
-
-  exec = async (command: string, args: string[], options?: ExecOptions): Promise<ExecResult> => {
-    this.messages.push({ command, args });
-    this.timeouts.push(options?.timeout);
-    if (this.error) throw this.error;
-    return this.result;
-  };
-}
 
 function makeSUT() {
   const omp = new OmpExecSpy();

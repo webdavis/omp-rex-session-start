@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpTimer } from "../../src/omp-timer.ts";
+import { OmpTimersSpy } from "../helpers/omp-timers-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("runs after the delay, on omp's timer", () => {
@@ -24,28 +24,56 @@ test("cancels the timer it set", () => {
   expect(timers.messages).toEqual([{ setTimeout: 300_000 }, "clears the timer it set"]);
 });
 
-type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
-type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
+test("waits a delay longer than one platform timer holds as a chain of platform timers", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
 
-class OmpTimersSpy implements OmpTimers {
-  messages: ({ setTimeout: number | undefined } | "clears the timer it set" | "clears another timer")[] = [];
-  private readonly handle = {} as OmpTimerHandle;
-  private pending: (() => void) | undefined;
+  sut.after(2_147_483_647 + 1_000, () => {
+    ran = true;
+  });
+  timers.elapse();
+  const ranAfterFirstTimer = ran;
+  timers.elapse();
 
-  setTimeout(callback: () => void, milliseconds?: number): OmpTimerHandle {
-    this.messages.push({ setTimeout: milliseconds });
-    this.pending = callback;
-    return this.handle;
-  }
+  expect([timers.messages, ranAfterFirstTimer, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 1_000 }],
+    false,
+    true,
+  ]);
+});
 
-  clearTimer(timer: OmpTimerHandle): void {
-    this.messages.push(timer === this.handle ? "clears the timer it set" : "clears another timer");
-  }
+test("cancels the timer that is pending once the first platform timer has fired", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
 
-  elapse(): void {
-    this.pending?.();
-  }
-}
+  const cancel = sut.after(2_147_483_647 + 1_000, () => {
+    ran = true;
+  });
+  timers.elapse();
+  cancel();
+  timers.elapse();
+
+  expect([timers.messages, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 1_000 }, "clears the timer it set"],
+    false,
+  ]);
+});
+
+test("never runs after an infinite delay", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
+
+  sut.after(Infinity, () => {
+    ran = true;
+  });
+  timers.elapse();
+  timers.elapse();
+
+  expect([timers.messages, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 2_147_483_647 }, { setTimeout: 2_147_483_647 }],
+    false,
+  ]);
+});
 
 function makeSUT() {
   const timers = new OmpTimersSpy();

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { RexAnswer } from "../../src/rex.ts";
+import type { RexAnswer } from "../../src/rex-answer.ts";
 import { RexSessionStartCommand } from "../../src/rex-session-start-command.ts";
 import { NamingPreferenceStub } from "../helpers/naming-preference-stub.ts";
 import { RexSpy } from "../helpers/rex-spy.ts";
@@ -8,7 +8,7 @@ import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 const SESSION_START = "You're running in a Rex terminal.\n";
 
 test("shows the session-start text the agent was sent", async () => {
-  const { sut } = makeSUT({ kind: "answer", text: SESSION_START });
+  const { sut } = makeSUT({ kind: "answer", text: SESSION_START, agentsNameSessions: false });
 
   expect(await sut.text()).toContain(`rex-session-start: sent Rex's session-start text:\n\n${SESSION_START}`);
 });
@@ -25,14 +25,26 @@ test("shows that nothing is sent outside Rex", async () => {
   expect(await sut.text()).toContain("rex-session-start: omp isn't running in a Rex pane, so nothing was sent");
 });
 
-test("shows that session naming is on", async () => {
-  const { sut } = makeSUT({ kind: "answer", text: SESSION_START }, true);
+test("shows that the session-start text was made with session naming on", async () => {
+  const { sut } = makeSUT({ kind: "answer", text: SESSION_START, agentsNameSessions: true }, false);
 
   expect(await sut.text()).toContain("Session naming: on");
 });
 
-test("shows that session naming is off", async () => {
-  const { sut } = makeSUT({ kind: "answer", text: SESSION_START }, false);
+test("shows that the session-start text was made with session naming off", async () => {
+  const { sut } = makeSUT({ kind: "answer", text: SESSION_START, agentsNameSessions: false }, true);
+
+  expect(await sut.text()).toContain("Session naming: off");
+});
+
+test("shows that session naming is now on when nothing was sent", async () => {
+  const { sut } = makeSUT({ kind: "outside" }, true);
+
+  expect(await sut.text()).toContain("Session naming: on");
+});
+
+test("shows that session naming is now off when sending failed", async () => {
+  const { sut } = makeSUT({ kind: "failure", reason: "timed out" }, false);
 
   expect(await sut.text()).toContain("Session naming: off");
 });
