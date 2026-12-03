@@ -24,6 +24,24 @@ test("cancels the timer it set", () => {
   expect(timers.messages).toEqual([{ setTimeout: 300_000 }, "clears the timer it set"]);
 });
 
+test("waits a delay longer than one platform timer holds as a chain of platform timers", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
+
+  sut.after(2_147_483_647 + 1_000, () => {
+    ran = true;
+  });
+  timers.elapse();
+  const ranAfterFirstTimer = ran;
+  timers.elapse();
+
+  expect([timers.messages, ranAfterFirstTimer, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 1_000 }],
+    false,
+    true,
+  ]);
+});
+
 type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
 type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
 
