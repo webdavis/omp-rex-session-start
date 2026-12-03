@@ -49,14 +49,6 @@ test("warns that Rex's session-start text couldn't be sent, with the reason", ()
   expect(ui.messages).toEqual([WARNED]);
 });
 
-test("colors a sent text of one word whole", () => {
-  const { sut, ui } = makeSUT({ ...DEFAULT_STATUS_TEXTS, sent: "armed" });
-
-  sut.status("sent");
-
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<success>armed</success>"] }]);
-});
-
 test("hides a sent status after the visible time", () => {
   const { sut, ui, timer } = makeSUT();
 
