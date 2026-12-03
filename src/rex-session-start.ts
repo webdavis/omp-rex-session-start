@@ -52,7 +52,8 @@ export function rexSessionStartWith(
 }
 
 export default async function rexSessionStart(omp: ExtensionAPI): Promise<void> {
-  const settings = new OmpSettings(new OmpPluginSettingsStore());
-  const cwd = process.cwd();
-  rexSessionStartWith(omp, process.env, await settings.sentVisibleMilliseconds(cwd), await settings.statusTexts(cwd));
+  const { sentVisibleMilliseconds, statusTexts } = await new OmpSettings(new OmpPluginSettingsStore()).resolve(
+    process.cwd(),
+  );
+  rexSessionStartWith(omp, process.env, sentVisibleMilliseconds, statusTexts);
 }

@@ -1,6 +1,5 @@
 import { millisecondsIn } from "./duration.ts";
 import type { PluginSettingsStore } from "./plugin-settings-store.ts";
-import type { Settings } from "./settings.ts";
 import { DEFAULT_STATUS_TEXTS, type StatusTexts } from "./status-texts.ts";
 
 const FIVE_MINUTES = 300_000;
@@ -12,7 +11,7 @@ export interface ResolvedSettings {
   statusTexts: StatusTexts;
 }
 
-export class OmpSettings implements Settings {
+export class OmpSettings {
   constructor(private readonly store: PluginSettingsStore) {}
 
   async resolve(cwd: string): Promise<ResolvedSettings> {
@@ -22,7 +21,7 @@ export class OmpSettings implements Settings {
     };
   }
 
-  async sentVisibleMilliseconds(cwd: string): Promise<number> {
+  private async sentVisibleMilliseconds(cwd: string): Promise<number> {
     try {
       const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
       const milliseconds = millisecondsOf(sentVisibleFor);
@@ -32,7 +31,7 @@ export class OmpSettings implements Settings {
     }
   }
 
-  async statusTexts(cwd: string): Promise<StatusTexts> {
+  private async statusTexts(cwd: string): Promise<StatusTexts> {
     try {
       const stored = await this.store.read(PLUGIN, cwd);
       return {
