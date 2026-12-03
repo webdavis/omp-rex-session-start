@@ -1,6 +1,6 @@
 {
   "name": "@webdavis/omp-rex-session-start",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Send Rex's session-start text to an omp agent running in a Rex pane.",
   "keywords": [
     "omp",
