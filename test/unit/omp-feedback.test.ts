@@ -137,6 +137,15 @@ test("warns once when a second failure follows the first", () => {
   ]);
 });
 
+test("cancels the pending hide when waiting follows a sent", () => {
+  const { sut, timer } = makeSUT();
+
+  sut.status("sent");
+  sut.status("waiting");
+
+  expect(timer.messages).toEqual([{ after: VISIBLE_MILLISECONDS }, "cancel"]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
   theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
