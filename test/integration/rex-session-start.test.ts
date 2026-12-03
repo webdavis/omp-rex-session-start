@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import type { ExecOptions, ExecResult } from "@oh-my-pi/pi-coding-agent";
 import { rexSessionStartWith } from "../../src/rex-session-start.ts";
+import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START = "You're running in a Rex terminal.\n";
@@ -55,6 +56,15 @@ test("clears the sent status once it has been visible for the set time", async (
   omp.elapse(SENT_VISIBLE_MILLISECONDS);
 
   expect(omp.statuses).toStrictEqual(["rex ✓ armed", undefined]);
+});
+
+test("shows the status texts it is given", async () => {
+  const { omp } = makeSUT(INSIDE_REX, { waiting: "rex: hold on", sent: "rex ok", failed: "rex down:" });
+
+  await omp.startSession();
+  await omp.startMainAgent(["You are omp."]);
+
+  expect(omp.statuses).toStrictEqual(["rex: hold on", "rex ok"]);
 });
 
 class OmpFake {
@@ -113,9 +123,9 @@ class OmpFake {
   }
 }
 
-function makeSUT(variables: Record<string, string | undefined>) {
+function makeSUT(variables: Record<string, string | undefined>, texts = DEFAULT_STATUS_TEXTS) {
   const omp = new OmpFake();
-  rexSessionStartWith(omp, variables, SENT_VISIBLE_MILLISECONDS);
+  rexSessionStartWith(omp, variables, SENT_VISIBLE_MILLISECONDS, texts);
   trackForMemoryLeaks(omp, "OmpFake");
   return { omp };
 }

@@ -12,7 +12,7 @@ import { OmpTimer } from "./omp-timer.ts";
 import { ProcessEnvironment } from "./process-environment.ts";
 import { RexAppNamingPreference } from "./rex-app-naming-preference.ts";
 import { RexSessionStartCommand } from "./rex-session-start-command.ts";
-import { DEFAULT_STATUS_TEXTS } from "./status-texts.ts";
+import type { StatusTexts } from "./status-texts.ts";
 import { SessionStartNotice } from "./session-start-notice.ts";
 import { SystemClock } from "./system-clock.ts";
 import { WarnOnceFeedback } from "./warn-once-feedback.ts";
@@ -23,13 +23,14 @@ export function rexSessionStartWith(
   omp: Omp,
   variables: Record<string, string | undefined>,
   sentVisibleMilliseconds: number,
+  texts: StatusTexts,
 ): void {
   const current = new CurrentContext();
   const runner = new OmpCommandRunner((command, args, options) => omp.exec(command, args, options));
   const environment = new ProcessEnvironment(variables);
   const naming = new RexAppNamingPreference(runner);
   const rex = new CachedRex(new CommandRex(runner, environment, naming), new SystemClock());
-  const status = new OmpFeedback(() => current.get().ui, DEFAULT_STATUS_TEXTS);
+  const status = new OmpFeedback(() => current.get().ui, texts);
   const timer = new OmpTimer(current.get);
   const feedback = new WarnOnceFeedback(new FadingFeedback(status, status, timer, sentVisibleMilliseconds));
   const briefing = new MainAgentBriefing(rex, feedback);
@@ -56,5 +57,6 @@ export function rexSessionStartWith(
 
 export default async function rexSessionStart(omp: ExtensionAPI): Promise<void> {
   const settings = new OmpSettings(new OmpPluginSettingsStore());
-  rexSessionStartWith(omp, process.env, await settings.sentVisibleMilliseconds(process.cwd()));
+  const cwd = process.cwd();
+  rexSessionStartWith(omp, process.env, await settings.sentVisibleMilliseconds(cwd), await settings.statusTexts(cwd));
 }
