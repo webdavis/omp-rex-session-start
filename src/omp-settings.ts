@@ -30,5 +30,5 @@ export class OmpSettings implements Settings {
 }
 
 function textOr(value: unknown, fallback: string): string {
-  return typeof value === "string" ? value : fallback;
+  return typeof value === "string" && value.trim() !== "" ? value : fallback;
 }
