@@ -57,6 +57,13 @@ test("the status texts are the defaults when none is set", async () => {
   });
 });
 
+test("the waiting text is the one that is set", async () => {
+  const { sut, store } = makeSUT();
+  store.holds({ waitingText: "rex: hold on" });
+
+  expect((await sut.statusTexts("/a/project")).waiting).toBe("rex: hold on");
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};

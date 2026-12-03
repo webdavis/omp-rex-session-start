@@ -19,7 +19,16 @@ export class OmpSettings implements Settings {
     }
   }
 
-  async statusTexts(_cwd: string): Promise<StatusTexts> {
-    return DEFAULT_STATUS_TEXTS;
+  async statusTexts(cwd: string): Promise<StatusTexts> {
+    const stored = await this.store.read(PLUGIN, cwd);
+    return {
+      waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
+      sent: DEFAULT_STATUS_TEXTS.sent,
+      failed: DEFAULT_STATUS_TEXTS.failed,
+    };
   }
+}
+
+function textOr(value: unknown, fallback: string): string {
+  return typeof value === "string" ? value : fallback;
 }
