@@ -1,4 +1,5 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
+import { EXTENSION } from "./answer-wording.ts";
 import { CachedRex } from "./cached-rex.ts";
 import { CommandRex } from "./command-rex.ts";
 import { CurrentContext } from "./current-context.ts";
@@ -45,7 +46,7 @@ export function rexSessionStartWith(
     })),
   );
 
-  omp.registerCommand("rex-session-start", {
+  omp.registerCommand(EXTENSION, {
     description: "Show the session-start text Rex sent the agent, and whether session naming is on",
     handler: async (_args, ctx) => ctx.ui.notify(await command.text(), "info"),
   });

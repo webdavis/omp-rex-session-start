@@ -1,12 +1,11 @@
 import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import { EXTENSION, wordingOf } from "./answer-wording.ts";
 import type { Feedback, Outcome } from "./feedback.ts";
 import type { RexFailureReason } from "./rex.ts";
 import type { StatusTexts } from "./status-texts.ts";
 import type { CancelTimer, Timer } from "./timer.ts";
 
 type FeedbackUI = Pick<ExtensionUIContext, "setStatus" | "notify"> & { theme: Pick<ExtensionTheme, "fg"> };
-
-const EXTENSION = "rex-session-start";
 
 export class OmpFeedback implements Feedback {
   private sentIsKnown = false;
@@ -32,7 +31,7 @@ export class OmpFeedback implements Feedback {
   warn(reason: RexFailureReason): void {
     if (this.warned) return;
     this.warned = true;
-    this.currentUI().notify(`${EXTENSION}: couldn't send Rex's session-start text: ${reason}`, "warning");
+    this.currentUI().notify(wordingOf({ kind: "failure", reason }), "warning");
   }
 
   private hideAfterTheVisibleTime(): void {
