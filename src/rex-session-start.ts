@@ -10,7 +10,7 @@ import { OmpPluginSettingsStore } from "./settings/omp-plugin-settings-store.ts"
 import { OmpSettings } from "./settings/omp-settings.ts";
 import { OmpTimer } from "./status/omp-timer.ts";
 import { ProcessEnvironment } from "./session-start/process-environment.ts";
-import { RexAppNamingPreference } from "./naming/rex-app-naming-preference.ts";
+import { RexAppNamingPreference } from "./session-start/rex-app-naming-preference.ts";
 import { RexSessionStartCommand } from "./command/rex-session-start-command.ts";
 import type { StatusTexts } from "./status/status-texts.ts";
 import { SessionStartNotice } from "./status/session-start-notice.ts";

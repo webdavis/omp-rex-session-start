@@ -1,5 +1,5 @@
-import type { CommandRunner } from "../session-start/command-runner.ts";
-import type { NamingPreference } from "../session-start/naming-preference.ts";
+import type { CommandRunner } from "./command-runner.ts";
+import type { NamingPreference } from "./naming-preference.ts";
 
 const READ_REX_APP_SESSION_NAMING = ["read", "com.superlogical.rex", "rex.agents.names-sessions"];
 const READ_TIMEOUT_MS = 1000;

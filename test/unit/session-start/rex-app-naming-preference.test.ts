@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { RexAppNamingPreference } from "../../../src/naming/rex-app-naming-preference.ts";
+import { RexAppNamingPreference } from "../../../src/session-start/rex-app-naming-preference.ts";
 import { CommandRunnerSpy } from "../../helpers/command-runner-spy.ts";
 import { trackForMemoryLeaks } from "../../helpers/track-for-memory-leaks.ts";
 
