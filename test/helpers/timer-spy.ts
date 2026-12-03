@@ -1,4 +1,4 @@
-import type { CancelTimer, Timer } from "../../src/timer.ts";
+import type { CancelTimer, Timer } from "../../src/controllers/timer.ts";
 
 export class TimerSpy implements Timer {
   messages: ({ after: number } | "cancel")[] = [];

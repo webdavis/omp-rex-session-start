@@ -1,4 +1,4 @@
-import type { Environment } from "../../src/environment.ts";
+import type { Environment } from "../../src/controllers/environment.ts";
 
 export class EnvironmentStub implements Environment {
   constructor(
