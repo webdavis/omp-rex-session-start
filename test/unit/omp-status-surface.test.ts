@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpStatusSurface } from "../../src/omp-status-surface.ts";
+import { UISpy } from "../helpers/ui-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("init does not message omp's UI", () => {
@@ -45,19 +45,6 @@ test("warns with the message", () => {
     { notify: ["rex-session-start: couldn't send Rex's session-start text: timed out", "warning"] },
   ]);
 });
-
-class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
-  messages: object[] = [];
-  theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
-
-  setStatus(key: string, text: string | undefined): void {
-    this.messages.push({ setStatus: [key, text] });
-  }
-
-  notify(message: string, type?: "info" | "warning" | "error"): void {
-    this.messages.push({ notify: [message, type] });
-  }
-}
 
 function makeSUT() {
   const ui = new UISpy();

@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpTimer } from "../../src/omp-timer.ts";
+import { OmpTimersSpy } from "../helpers/omp-timers-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("runs after the delay, on omp's timer", () => {
@@ -74,35 +74,6 @@ test("never runs after an infinite delay", () => {
     false,
   ]);
 });
-
-type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
-type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
-
-class OmpTimersSpy implements OmpTimers {
-  messages: ({ setTimeout: number | undefined } | "clears the timer it set" | "clears another timer")[] = [];
-  private handle: OmpTimerHandle | undefined;
-  private pending: (() => void) | undefined;
-
-  setTimeout(callback: () => void, milliseconds?: number): OmpTimerHandle {
-    this.messages.push({ setTimeout: milliseconds });
-    this.pending = callback;
-    this.handle = {} as OmpTimerHandle;
-    return this.handle;
-  }
-
-  clearTimer(timer: OmpTimerHandle): void {
-    if (timer !== this.handle) {
-      this.messages.push("clears another timer");
-      return;
-    }
-    this.messages.push("clears the timer it set");
-    this.pending = undefined;
-  }
-
-  elapse(): void {
-    this.pending?.();
-  }
-}
 
 function makeSUT() {
   const timers = new OmpTimersSpy();

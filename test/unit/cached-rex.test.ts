@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import { CachedRex } from "../../src/cached-rex.ts";
-import type { Clock } from "../../src/clock.ts";
 import type { RexAnswer } from "../../src/rex-answer.ts";
 import { RexSpy } from "../helpers/rex-spy.ts";
+import { ClockStub } from "../helpers/clock-stub.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 const SESSION_START: RexAnswer = {
@@ -54,20 +54,12 @@ test("keeps rex's failure until the clock says it may ask again", async () => {
   expect([await sut.ask(), rex.asks]).toEqual([TIMED_OUT, 1]);
 });
 
-class FakeClock implements Clock {
-  time = 0;
-
-  now(): number {
-    return this.time;
-  }
-}
-
 function makeSUT(answers: RexAnswer[]) {
   const rex = new RexSpy(answers);
-  const clock = new FakeClock();
+  const clock = new ClockStub();
   const sut = new CachedRex(rex, clock);
   trackForMemoryLeaks(sut, "CachedRex");
   trackForMemoryLeaks(rex, "RexSpy");
-  trackForMemoryLeaks(clock, "FakeClock");
+  trackForMemoryLeaks(clock, "ClockStub");
   return { sut, rex, clock };
 }
