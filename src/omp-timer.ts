@@ -12,12 +12,13 @@ export class OmpTimer implements Timer {
   after(milliseconds: number, run: () => void): CancelTimer {
     const timers = this.currentTimers();
     let remaining = milliseconds;
-    const wait = (): OmpTimerHandle => {
+    let timer: OmpTimerHandle;
+    const wait = () => {
       const delay = Math.min(remaining, LONGEST_PLATFORM_DELAY);
       remaining -= delay;
-      return timers.setTimeout(remaining > 0 ? wait : run, delay);
+      timer = timers.setTimeout(remaining > 0 ? wait : run, delay);
     };
-    const timer = wait();
+    wait();
     return () => timers.clearTimer(timer);
   }
 }

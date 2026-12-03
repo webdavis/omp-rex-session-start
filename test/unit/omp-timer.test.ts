@@ -42,22 +42,45 @@ test("waits a delay longer than one platform timer holds as a chain of platform 
   ]);
 });
 
+test("cancels the timer that is pending once the first platform timer has fired", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
+
+  const cancel = sut.after(2_147_483_647 + 1_000, () => {
+    ran = true;
+  });
+  timers.elapse();
+  cancel();
+  timers.elapse();
+
+  expect([timers.messages, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 1_000 }, "clears the timer it set"],
+    false,
+  ]);
+});
+
 type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
 type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
 
 class OmpTimersSpy implements OmpTimers {
   messages: ({ setTimeout: number | undefined } | "clears the timer it set" | "clears another timer")[] = [];
-  private readonly handle = {} as OmpTimerHandle;
+  private handle: OmpTimerHandle | undefined;
   private pending: (() => void) | undefined;
 
   setTimeout(callback: () => void, milliseconds?: number): OmpTimerHandle {
     this.messages.push({ setTimeout: milliseconds });
     this.pending = callback;
+    this.handle = {} as OmpTimerHandle;
     return this.handle;
   }
 
   clearTimer(timer: OmpTimerHandle): void {
-    this.messages.push(timer === this.handle ? "clears the timer it set" : "clears another timer");
+    if (timer !== this.handle) {
+      this.messages.push("clears another timer");
+      return;
+    }
+    this.messages.push("clears the timer it set");
+    this.pending = undefined;
   }
 
   elapse(): void {
