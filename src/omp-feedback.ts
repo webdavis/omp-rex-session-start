@@ -28,7 +28,13 @@ export class OmpFeedback implements Feedback, StatusClearer {
 
   private textOf(outcome: Outcome): string {
     if (outcome === "waiting") return this.currentUI().theme.fg("muted", this.texts.waiting);
-    if (outcome === "sent") return this.texts.sent;
+    if (outcome === "sent") return this.labelMutedAndStateIn("success", this.texts.sent);
     return `${this.texts.failed} ${outcome}`;
+  }
+
+  private labelMutedAndStateIn(color: string, text: string): string {
+    const { theme } = this.currentUI();
+    const space = text.indexOf(" ");
+    return `${theme.fg("muted", text.slice(0, space))} ${theme.fg(color, text.slice(space + 1))}`;
   }
 }

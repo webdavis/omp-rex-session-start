@@ -9,7 +9,7 @@ test("shows that Rex's session-start text was sent", () => {
 
   sut.status("sent");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex ✓ armed"] }]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex</muted> <success>✓ armed</success>"] }]);
 });
 
 test("shows that Rex's session-start text is waiting for the first prompt", () => {
