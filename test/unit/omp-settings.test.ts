@@ -134,6 +134,13 @@ test("the sent status is visible for the sum of the units that are set", async (
   expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(5_400_000);
 });
 
+test("the sent status is visible for that many minutes when the time has no unit", async () => {
+  const { sut, store } = makeSUT();
+  store.holds({ sentVisibleFor: "2" });
+
+  expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(120_000);
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};

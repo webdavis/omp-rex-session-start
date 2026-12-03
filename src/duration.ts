@@ -2,6 +2,7 @@ const MILLISECONDS_IN: Record<string, number> = { s: 1_000, m: 60_000, h: 3_600_
 
 export function millisecondsIn(text: string): number | undefined {
   const compact = text.trim();
+  if (/^\d+(?:\.\d+)?$/.test(compact)) return Number(compact) * MILLISECONDS_IN.m;
   if (!/^(\d+(?:\.\d+)?[smhd])+$/.test(compact)) return undefined;
   let total = 0;
   for (const [, amount, unit] of compact.matchAll(/(\d+(?:\.\d+)?)([smhd])/g)) {
