@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
-import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpFeedback } from "../../src/omp-feedback.ts";
+import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
 test("shows that Rex's session-start text was sent", () => {
@@ -8,7 +9,7 @@ test("shows that Rex's session-start text was sent", () => {
 
   sut.status("sent");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✓ sent"] }]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex</muted> <success>✓ armed</success>"] }]);
 });
 
 test("shows that Rex's session-start text is waiting for the first prompt", () => {
@@ -16,9 +17,7 @@ test("shows that Rex's session-start text is waiting for the first prompt", () =
 
   sut.status("waiting");
 
-  expect(ui.messages).toEqual([
-    { setStatus: ["rex-session-start", "rex-session-start: waiting for the first prompt…"] },
-  ]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex → 1st prompt</muted>"] }]);
 });
 
 test("shows why Rex's session-start text wasn't sent", () => {
@@ -26,7 +25,7 @@ test("shows why Rex's session-start text wasn't sent", () => {
 
   sut.status("timed out");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex-session-start: ✗ timed out"] }]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex</muted> <error>✗ timed out</error>"] }]);
 });
 
 test("warns that Rex's session-start text couldn't be sent, with the reason", () => {
@@ -39,8 +38,25 @@ test("warns that Rex's session-start text couldn't be sent, with the reason", ()
   ]);
 });
 
+test("clears its status", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.clear();
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", undefined] }]);
+});
+
+test("colors a sent text of one word whole", () => {
+  const { sut, ui } = makeSUT({ ...DEFAULT_STATUS_TEXTS, sent: "armed" });
+
+  sut.status("sent");
+
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<success>armed</success>"] }]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
+  theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
 
   setStatus(key: string, text: string | undefined): void {
     this.messages.push({ setStatus: [key, text] });
@@ -51,9 +67,9 @@ class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   }
 }
 
-function makeSUT() {
+function makeSUT(texts = DEFAULT_STATUS_TEXTS) {
   const ui = new UISpy();
-  const sut = new OmpFeedback(() => ui);
+  const sut = new OmpFeedback(() => ui, texts);
   trackForMemoryLeaks(sut, "OmpFeedback");
   trackForMemoryLeaks(ui, "UISpy");
   return { sut, ui };

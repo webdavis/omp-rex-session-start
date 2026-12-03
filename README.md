@@ -16,19 +16,40 @@ Restart omp after the install.
 
 There's nothing to do. Inside a Rex pane, the main agent gets the text before its first reply. Subagents don't. Outside Rex, the extension does nothing.
 
-omp's status line shows how it's going:
+omp's status line shows how it's going. These are the default texts, which [Settings](#settings) can change:
 
-| Status                                             | Meaning                                                  |
-| -------------------------------------------------- | -------------------------------------------------------- |
-| `rex-session-start: waiting for the first prompt…` | omp sends Rex's session-start text with the first prompt |
-| `rex-session-start: ✓ sent`                        | The agent got Rex's session-start text                   |
-| `rex-session-start: ✗ timed out`                   | Rex didn't answer within a second                        |
-| `rex-session-start: ✗ rex not found`               | omp couldn't find the `rex` command                      |
-| `rex-session-start: ✗ rex failed`                  | Rex answered with an error or nothing                    |
+| Status                | Meaning                                                  |
+| --------------------- | -------------------------------------------------------- |
+| `rex → 1st prompt`    | omp sends Rex's session-start text with the first prompt |
+| `rex ✓ armed`         | The agent got Rex's session-start text                   |
+| `rex ✗ timed out`     | Rex didn't answer within a second                        |
+| `rex ✗ rex not found` | omp couldn't find the `rex` command                      |
+| `rex ✗ rex failed`    | Rex answered with an error or nothing                    |
+
+`rex ✓ armed` clears itself after 5 minutes, or the time you set. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
+
+The first word is muted. The rest is in your theme's success color when sent and its error color on a failure. Where omp draws statuses in one color, the marks still tell the states apart.
 
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
 Run `/rex-session-start` to see the text the agent was sent, or why none was, and whether session naming is on.
+
+## Settings
+
+| Setting          | Meaning                                               | Default            |
+| ---------------- | ----------------------------------------------------- | ------------------ |
+| `waitingText`    | The status shown until your first prompt              | `rex → 1st prompt` |
+| `sentText`       | The status shown once the agent got the text          | `rex ✓ armed`      |
+| `failedText`     | The status shown on a failure, followed by the reason | `rex ✗`            |
+| `sentVisibleFor` | How long the sent status stays on screen              | `5m`               |
+
+```sh
+omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2m
+```
+
+A change applies once you start a new session or restart omp. Write the time as a number and a unit: `30s`, `5m`, `2h` or `1d`. Units can be joined, as in `1h30m`, and a number without a unit is minutes.
+
+A time that can't be read this way, or isn't above zero, gives the default. So does a blank status text.
 
 ## Session naming
 
@@ -47,6 +68,7 @@ bun install                # installs the dependencies listed in package.json
 bun test                   # runs every test
 bun test test/unit         # runs only the isolated tests, which load nothing from omp
 bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
+bun test test/omp          # runs only the tests that load omp, against the settings saved in test/fixtures
 bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src/ and test/
 bun run format             # formats with Prettier, rewriting the files
 bun run format:check       # checks the formatting without changing any file

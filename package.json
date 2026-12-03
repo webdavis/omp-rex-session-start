@@ -26,7 +26,29 @@
   "omp": {
     "extensions": [
       "./src/rex-session-start.ts"
-    ]
+    ],
+    "settings": {
+      "waitingText": {
+        "type": "string",
+        "default": "rex → 1st prompt",
+        "description": "The status shown until the first prompt sends Rex's session-start text."
+      },
+      "sentText": {
+        "type": "string",
+        "default": "rex ✓ armed",
+        "description": "The status shown once the agent got Rex's session-start text."
+      },
+      "failedText": {
+        "type": "string",
+        "default": "rex ✗",
+        "description": "The status shown when the text couldn't be sent. The reason follows it."
+      },
+      "sentVisibleFor": {
+        "type": "string",
+        "default": "5m",
+        "description": "How long the sent status stays in the status line: a number and a unit, as in 30s, 5m, 2h or 1d. If you change it, it applies once you start a new session or restart omp."
+      }
+    }
   },
   "scripts": {
     "typechecker": "tsc --noEmit",
