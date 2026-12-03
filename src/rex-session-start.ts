@@ -1,21 +1,21 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import { EXTENSION } from "./answer-wording.ts";
-import { CachedRex } from "./cached-rex.ts";
-import { CommandRex } from "./command-rex.ts";
-import { CurrentContext } from "./current-context.ts";
-import { MainAgentBriefing } from "./main-agent-briefing.ts";
-import { OmpCommandRunner } from "./omp-command-runner.ts";
-import { OmpStatusSurface } from "./omp-status-surface.ts";
-import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
-import { OmpSettings } from "./omp-settings.ts";
-import { OmpTimer } from "./omp-timer.ts";
-import { ProcessEnvironment } from "./process-environment.ts";
-import { RexAppNamingPreference } from "./rex-app-naming-preference.ts";
-import { RexSessionStartCommand } from "./rex-session-start-command.ts";
-import type { StatusTexts } from "./status-texts.ts";
-import { SessionStartNotice } from "./session-start-notice.ts";
-import { SystemClock } from "./system-clock.ts";
-import { TimedFeedback } from "./timed-feedback.ts";
+import { EXTENSION } from "./domain/answer-wording.ts";
+import { CachedRex } from "./controllers/cached-rex.ts";
+import { CommandRex } from "./controllers/command-rex.ts";
+import { CurrentContext } from "./infrastructure/current-context.ts";
+import { MainAgentBriefing } from "./controllers/main-agent-briefing.ts";
+import { OmpCommandRunner } from "./infrastructure/omp-command-runner.ts";
+import { OmpStatusSurface } from "./infrastructure/omp-status-surface.ts";
+import { OmpPluginSettingsStore } from "./infrastructure/omp-plugin-settings-store.ts";
+import { OmpSettings } from "./controllers/omp-settings.ts";
+import { OmpTimer } from "./infrastructure/omp-timer.ts";
+import { ProcessEnvironment } from "./infrastructure/process-environment.ts";
+import { RexAppNamingPreference } from "./controllers/rex-app-naming-preference.ts";
+import { RexSessionStartCommand } from "./controllers/rex-session-start-command.ts";
+import type { StatusTexts } from "./domain/status-texts.ts";
+import { SessionStartNotice } from "./controllers/session-start-notice.ts";
+import { SystemClock } from "./infrastructure/system-clock.ts";
+import { TimedFeedback } from "./controllers/timed-feedback.ts";
 
 type Omp = Pick<ExtensionAPI, "exec" | "on" | "registerCommand">;
 

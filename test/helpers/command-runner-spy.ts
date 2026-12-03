@@ -1,5 +1,5 @@
-import type { CommandResult } from "../../src/command-result.ts";
-import type { CommandRunner } from "../../src/command-runner.ts";
+import type { CommandResult } from "../../src/domain/command-result.ts";
+import type { CommandRunner } from "../../src/controllers/command-runner.ts";
 
 export class CommandRunnerSpy implements CommandRunner {
   messages: { command: string; args: string[] }[] = [];

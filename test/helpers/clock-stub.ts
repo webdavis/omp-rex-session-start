@@ -1,4 +1,4 @@
-import type { Clock } from "../../src/clock.ts";
+import type { Clock } from "../../src/controllers/clock.ts";
 
 export class ClockStub implements Clock {
   time = 0;

@@ -1,7 +1,0 @@
-import type { Outcome } from "./outcome.ts";
-import type { RexFailureReason } from "./rex-answer.ts";
-
-export interface Feedback {
-  status(outcome: Outcome): void;
-  warn(reason: RexFailureReason): void;
-}
