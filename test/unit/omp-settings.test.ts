@@ -64,6 +64,13 @@ test("the waiting text is the one that is set", async () => {
   expect((await sut.statusTexts("/a/project")).waiting).toBe("rex: hold on");
 });
 
+test("the sent text is the one that is set", async () => {
+  const { sut, store } = makeSUT();
+  store.holds({ sentText: "rex ok" });
+
+  expect((await sut.statusTexts("/a/project")).sent).toBe("rex ok");
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};

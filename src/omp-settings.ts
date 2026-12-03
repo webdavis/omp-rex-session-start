@@ -23,7 +23,7 @@ export class OmpSettings implements Settings {
     const stored = await this.store.read(PLUGIN, cwd);
     return {
       waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
-      sent: DEFAULT_STATUS_TEXTS.sent,
+      sent: textOr(stored.sentText, DEFAULT_STATUS_TEXTS.sent),
       failed: DEFAULT_STATUS_TEXTS.failed,
     };
   }
