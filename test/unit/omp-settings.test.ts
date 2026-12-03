@@ -92,6 +92,13 @@ test("a blank status text gives its default", async () => {
   expect((await sut.statusTexts("/a/project")).waiting).toBe("rex → 1st prompt");
 });
 
+test("the status texts are the defaults when omp's settings cannot be read", async () => {
+  const { sut, store } = makeSUT();
+  store.cannotBeRead();
+
+  expect((await sut.statusTexts("/a/project")).sent).toBe("rex ✓ armed");
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};

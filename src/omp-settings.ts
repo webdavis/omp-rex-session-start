@@ -20,12 +20,16 @@ export class OmpSettings implements Settings {
   }
 
   async statusTexts(cwd: string): Promise<StatusTexts> {
-    const stored = await this.store.read(PLUGIN, cwd);
-    return {
-      waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
-      sent: textOr(stored.sentText, DEFAULT_STATUS_TEXTS.sent),
-      failed: textOr(stored.failedText, DEFAULT_STATUS_TEXTS.failed),
-    };
+    try {
+      const stored = await this.store.read(PLUGIN, cwd);
+      return {
+        waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
+        sent: textOr(stored.sentText, DEFAULT_STATUS_TEXTS.sent),
+        failed: textOr(stored.failedText, DEFAULT_STATUS_TEXTS.failed),
+      };
+    } catch {
+      return DEFAULT_STATUS_TEXTS;
+    }
   }
 }
 
