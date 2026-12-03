@@ -1,9 +1,8 @@
 import { wordingOf } from "./answer-wording.ts";
-import type { Command } from "./command.ts";
 import type { NamingPreference } from "./naming-preference.ts";
 import type { Rex } from "./rex.ts";
 
-export class RexSessionStartCommand implements Command {
+export class RexSessionStartCommand {
   constructor(
     private readonly rex: Rex,
     private readonly naming: NamingPreference,
