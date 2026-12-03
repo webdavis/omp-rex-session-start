@@ -95,6 +95,7 @@ gh auth login
 
 ```sh
 git switch main && git pull
-git tag -s v0.2.3 -m v0.2.3
-git push origin v0.2.3
+version=$(jq -r .version package.json)
+git tag -s "v$version" -m "v$version"
+git push origin "v$version"
 ```
