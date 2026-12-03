@@ -1,6 +1,6 @@
 # omp-rex-session-start
 
-When [omp](https://github.com/can1357/oh-my-pi) runs in a [Rex](https://www.superlogical.com/rex) pane, this extension sends the main agent Rex's session-start text: that it runs in Rex, and which session and pane it's in. That lets the agent work with Rex on its own, such as splitting its pane or reading another tab's output.
+When [omp](https://github.com/can1357/oh-my-pi) runs in a [Rex](https://www.superlogical.com/rex) pane, this extension sends Rex's session-start text to the main agent. The text tells the agent that it runs in Rex, and which session and pane it is in. With this text, the agent can work with Rex on its own, for example to split its pane or read the output of another tab.
 
 Rex gives Claude Code and Codex this text through their hooks. omp has no Rex hook, so this extension asks Rex for the same text.
 
@@ -14,52 +14,52 @@ Restart omp after the install.
 
 ## Use
 
-There's nothing to do. Inside a Rex pane, the main agent gets the text before its first reply. Subagents don't. Outside Rex, the extension does nothing.
+You do not have to do anything. Inside a Rex pane, the main agent gets the text before its first reply. Subagents do not get the text. Outside Rex, the extension does nothing.
 
-omp's status line shows how it's going. These are the default texts, which [Settings](#settings) can change:
+omp's status line shows the status of the extension. These are the default texts, which [Settings](#settings) can change:
 
 | Status                | Meaning                                                  |
 | --------------------- | -------------------------------------------------------- |
 | `rex → 1st prompt`    | omp sends Rex's session-start text with the first prompt |
 | `rex ✓ armed`         | The agent got Rex's session-start text                   |
-| `rex ✗ timed out`     | Rex didn't answer within a second                        |
-| `rex ✗ rex not found` | omp couldn't find the `rex` command                      |
+| `rex ✗ timed out`     | Rex did not answer within a second                       |
+| `rex ✗ rex not found` | omp could not find the `rex` command                     |
 | `rex ✗ rex failed`    | Rex answered with an error or nothing                    |
 
 `rex ✓ armed` clears itself after 5 minutes, or the time you set. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
 
-The first word is muted. The rest is in your theme's success color when sent and its error color on a failure. Where omp draws statuses in one color, the marks still tell the states apart.
+The first word has a muted color. The rest has your theme's success color after a send, and its error color after a failure. Where omp draws statuses in one color, the marks still tell the states apart.
 
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
-Run `/rex-session-start` to see the text the agent was sent, or why none was, and whether session naming is on.
+Run `/rex-session-start` to see the text that the extension sent to the agent, or the reason it sent no text. It also shows if agents can name sessions.
 
 ## Settings
 
-| Setting          | Meaning                                               | Default            |
-| ---------------- | ----------------------------------------------------- | ------------------ |
-| `waitingText`    | The status shown until your first prompt              | `rex → 1st prompt` |
-| `sentText`       | The status shown once the agent got the text          | `rex ✓ armed`      |
-| `failedText`     | The status shown on a failure, followed by the reason | `rex ✗`            |
-| `sentVisibleFor` | How long the sent status stays on screen              | `5m`               |
+| Setting          | Meaning                                             | Default            |
+| ---------------- | --------------------------------------------------- | ------------------ |
+| `waitingText`    | The status that shows until your first prompt       | `rex → 1st prompt` |
+| `sentText`       | The status that shows after the agent gets the text | `rex ✓ armed`      |
+| `failedText`     | The status that shows on a failure, then the reason | `rex ✗`            |
+| `sentVisibleFor` | How long the sent status stays on screen            | `5m`               |
 
 ```sh
 omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2m
 ```
 
-A change applies once you start a new session or restart omp. Write the time as a number and a unit: `30s`, `5m`, `2h` or `1d`. Units can be joined, as in `1h30m`, and a number without a unit is minutes.
+A change applies once you start a new session or restart omp. Write the time as a number and a unit: `30s`, `5m`, `2h` or `1d`. You can join units, as in `1h30m`. A number without a unit is minutes.
 
-A time that can't be read this way, or isn't above zero, gives the default. So does a blank status text.
+A time that omp cannot read this way, or that is not above zero, gives the default. So does a blank status text.
 
-## Session naming
+## Session names
 
 Rex can ask agents to name their sessions. This extension follows the Rex app's "Let agents name sessions" setting, so omp agents name sessions only when Claude Code and Codex agents do.
 
 ## Limits
 
 - The extension needs omp 19.3 or later.
-- It reads the session naming setting from the Rex app's preferences on macOS. Elsewhere, and when the setting can't be read, agents don't name sessions.
-- The text is fetched once per omp process. A restarted or resumed session asks Rex again.
+- It reads the setting for session names from the Rex app's preferences on macOS. On other systems, or when the extension cannot read the setting, agents do not name sessions.
+- The extension gets the text once per omp process. A restarted or resumed session asks Rex again.
 
 ## Develop
 
