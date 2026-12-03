@@ -1,5 +1,6 @@
 import type { PluginSettingsStore } from "./plugin-settings-store.ts";
 import type { Settings } from "./settings.ts";
+import { DEFAULT_STATUS_TEXTS, type StatusTexts } from "./status-texts.ts";
 
 const FIVE_MINUTES = 300_000;
 const PLUGIN = "@webdavis/omp-rex-session-start";
@@ -16,5 +17,9 @@ export class OmpSettings implements Settings {
     } catch {
       return FIVE_MINUTES;
     }
+  }
+
+  async statusTexts(_cwd: string): Promise<StatusTexts> {
+    return DEFAULT_STATUS_TEXTS;
   }
 }

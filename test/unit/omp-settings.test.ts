@@ -47,6 +47,16 @@ test("the sent status is visible for 5 minutes when omp's settings cannot be rea
   expect(await sut.sentVisibleMilliseconds("/a/project")).toBe(FIVE_MINUTES);
 });
 
+test("the status texts are the defaults when none is set", async () => {
+  const { sut } = makeSUT();
+
+  expect(await sut.statusTexts("/a/project")).toEqual({
+    waiting: "rex → 1st prompt",
+    sent: "rex ✓ armed",
+    failed: "rex ✗",
+  });
+});
+
 class PluginSettingsStoreSpy implements PluginSettingsStore {
   readonly messages: string[][] = [];
   private stored: Record<string, unknown> = {};
