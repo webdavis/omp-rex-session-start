@@ -1,3 +1,4 @@
+import { millisecondsIn } from "./duration.ts";
 import type { PluginSettingsStore } from "./plugin-settings-store.ts";
 import type { Settings } from "./settings.ts";
 import { DEFAULT_STATUS_TEXTS, type StatusTexts } from "./status-texts.ts";
@@ -12,8 +13,8 @@ export class OmpSettings implements Settings {
   async sentVisibleMilliseconds(cwd: string): Promise<number> {
     try {
       const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
-      const isUsable = typeof sentVisibleFor === "number" && sentVisibleFor > 0;
-      return isUsable ? sentVisibleFor * ONE_MINUTE : FIVE_MINUTES;
+      const milliseconds = millisecondsOf(sentVisibleFor);
+      return milliseconds !== undefined && milliseconds > 0 ? milliseconds : FIVE_MINUTES;
     } catch {
       return FIVE_MINUTES;
     }
@@ -35,4 +36,9 @@ export class OmpSettings implements Settings {
 
 function textOr(value: unknown, fallback: string): string {
   return typeof value === "string" && value.trim() !== "" ? value : fallback;
+}
+
+function millisecondsOf(stored: unknown): number | undefined {
+  if (typeof stored === "number") return stored * ONE_MINUTE;
+  return typeof stored === "string" ? millisecondsIn(stored) : undefined;
 }
