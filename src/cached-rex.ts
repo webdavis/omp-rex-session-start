@@ -1,5 +1,6 @@
 import type { Clock } from "./clock.ts";
-import type { Rex, RexAnswer } from "./rex.ts";
+import type { Rex } from "./rex.ts";
+import type { RexAnswer } from "./rex-answer.ts";
 
 const RETRY_AFTER_FAILURE_MS = 60_000;
 

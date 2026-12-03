@@ -1,7 +1,8 @@
 import type { CommandRunner } from "./command-runner.ts";
 import type { Environment } from "./environment.ts";
 import type { NamingPreference } from "./naming-preference.ts";
-import type { Rex, RexAnswer } from "./rex.ts";
+import type { Rex } from "./rex.ts";
+import type { RexAnswer } from "./rex-answer.ts";
 
 const SESSION_START_FOR_OMP = ["__internal", "session-start", "--agent", "omp"];
 const REX_TIMEOUT_MS = 1000;

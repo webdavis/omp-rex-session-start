@@ -1,7 +1,7 @@
 import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import { EXTENSION, wordingOf } from "./answer-wording.ts";
 import type { Feedback, Outcome } from "./feedback.ts";
-import type { RexFailureReason } from "./rex.ts";
+import type { RexFailureReason } from "./rex-answer.ts";
 import type { StatusTexts } from "./status-texts.ts";
 import type { CancelTimer, Timer } from "./timer.ts";
 

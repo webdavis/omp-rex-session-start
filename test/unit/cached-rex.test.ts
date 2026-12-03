@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { CachedRex } from "../../src/cached-rex.ts";
 import type { Clock } from "../../src/clock.ts";
-import type { RexAnswer } from "../../src/rex.ts";
+import type { RexAnswer } from "../../src/rex-answer.ts";
 import { RexSpy } from "../helpers/rex-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 

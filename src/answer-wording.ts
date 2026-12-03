@@ -1,4 +1,4 @@
-import type { RexAnswer } from "./rex.ts";
+import type { RexAnswer } from "./rex-answer.ts";
 
 export const EXTENSION = "rex-session-start";
 
