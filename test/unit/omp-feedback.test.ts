@@ -1,15 +1,30 @@
 import { expect, test } from "bun:test";
 import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import { FadingFeedback } from "../../src/fading-feedback.ts";
 import { OmpFeedback } from "../../src/omp-feedback.ts";
 import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
+import { WarnOnceFeedback } from "../../src/warn-once-feedback.ts";
+import { TimerSpy } from "../helpers/timer-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
+
+const VISIBLE_MILLISECONDS = 300_000;
+const SENT = { setStatus: ["rex-session-start", "<muted>rex</muted> <success>✓ armed</success>"] };
+const TIMED_OUT = { setStatus: ["rex-session-start", "<muted>rex</muted> <error>✗ timed out</error>"] };
+const HIDDEN = { setStatus: ["rex-session-start", undefined] };
+const WARNED = { notify: ["rex-session-start: couldn't send Rex's session-start text: timed out", "warning"] };
+
+test("init does not message its collaborators", () => {
+  const { ui, timer } = makeSUT();
+
+  expect([ui.messages, timer.messages]).toEqual([[], []]);
+});
 
 test("shows that Rex's session-start text was sent", () => {
   const { sut, ui } = makeSUT();
 
   sut.status("sent");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex</muted> <success>✓ armed</success>"] }]);
+  expect(ui.messages).toEqual([SENT]);
 });
 
 test("shows that Rex's session-start text is waiting for the first prompt", () => {
@@ -25,7 +40,7 @@ test("shows why Rex's session-start text wasn't sent", () => {
 
   sut.status("timed out");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex</muted> <error>✗ timed out</error>"] }]);
+  expect(ui.messages).toEqual([TIMED_OUT]);
 });
 
 test("warns that Rex's session-start text couldn't be sent, with the reason", () => {
@@ -33,17 +48,7 @@ test("warns that Rex's session-start text couldn't be sent, with the reason", ()
 
   sut.warn("timed out");
 
-  expect(ui.messages).toEqual([
-    { notify: ["rex-session-start: couldn't send Rex's session-start text: timed out", "warning"] },
-  ]);
-});
-
-test("clears its status", () => {
-  const { sut, ui } = makeSUT();
-
-  sut.clear();
-
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", undefined] }]);
+  expect(ui.messages).toEqual([WARNED]);
 });
 
 test("colors a sent text of one word whole", () => {
@@ -52,6 +57,61 @@ test("colors a sent text of one word whole", () => {
   sut.status("sent");
 
   expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<success>armed</success>"] }]);
+});
+
+test("hides a sent status after the visible time", () => {
+  const { sut, ui, timer } = makeSUT();
+
+  sut.status("sent");
+  timer.elapse();
+
+  expect([timer.messages, ui.messages]).toEqual([[{ after: VISIBLE_MILLISECONDS }], [SENT, HIDDEN]]);
+});
+
+test("shows nothing for a sent that follows a sent", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("sent");
+  sut.status("sent");
+
+  expect(ui.messages).toEqual([SENT]);
+});
+
+test("shows a sent that follows a failure", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.status("sent");
+  sut.status("timed out");
+  sut.status("sent");
+
+  expect(ui.messages).toEqual([SENT, TIMED_OUT, SENT]);
+});
+
+test("cancels the pending hide when a failure follows a sent", () => {
+  const { sut, timer } = makeSUT();
+
+  sut.status("sent");
+  sut.status("timed out");
+
+  expect(timer.messages).toEqual([{ after: VISIBLE_MILLISECONDS }, "cancel"]);
+});
+
+test("drops warnings after the first", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.warn("timed out");
+  sut.warn("rex failed");
+
+  expect(ui.messages).toEqual([WARNED]);
+});
+
+test("still shows a status after a warning", () => {
+  const { sut, ui } = makeSUT();
+
+  sut.warn("timed out");
+  sut.status("timed out");
+
+  expect(ui.messages).toEqual([WARNED, TIMED_OUT]);
 });
 
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
@@ -69,8 +129,11 @@ class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
 
 function makeSUT(texts = DEFAULT_STATUS_TEXTS) {
   const ui = new UISpy();
-  const sut = new OmpFeedback(() => ui, texts);
+  const timer = new TimerSpy();
+  const status = new OmpFeedback(() => ui, texts);
+  const sut = new WarnOnceFeedback(new FadingFeedback(status, status, timer, VISIBLE_MILLISECONDS));
   trackForMemoryLeaks(sut, "OmpFeedback");
   trackForMemoryLeaks(ui, "UISpy");
-  return { sut, ui };
+  trackForMemoryLeaks(timer, "TimerSpy");
+  return { sut, ui, timer };
 }
