@@ -64,34 +64,34 @@ Rex can ask agents to name their sessions. This extension follows the Rex app's 
 ## Develop
 
 ```sh
-bun install                # installs the dependencies listed in package.json
-bun test                   # runs every test
-bun test test/unit         # runs only the isolated tests, which load nothing from omp
-bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
-bun test test/omp          # runs only the tests that load omp, against the settings saved in test/fixtures
-bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src/ and test/
-bun run format             # formats with Prettier, rewriting the files
-bun run format:check       # checks the formatting without changing any file
-bun run verify             # runs what CI runs: the tests, the type-checker and the format check
+bun install                # installs the dependencies in package.json
+bun test                   # runs all the tests
+bun test test/unit         # runs the unit tests, which load nothing from omp
+bun test test/integration  # runs the integration tests, which use a fake omp
+bun test test/omp          # runs the tests that load omp, with the settings saved in test/fixtures
+bun run typechecker        # runs the TypeScript type-checker on src/ and test/
+bun run format             # formats the files with Prettier
+bun run format:check       # checks the format and changes no file
+bun run verify             # runs the CI checks: the tests, the type-checker and the format check
 bun run workflows:check    # runs actionlint and zizmor on the GitHub Actions workflows
 ```
 
-`workflows:check` needs `actionlint` and `zizmor`, which are separate programs, not dependencies. Install them with:
+`workflows:check` needs `actionlint` and `zizmor`. They are separate programs, not dependencies. Install them:
 
 ```sh
 brew install actionlint zizmor
 ```
 
-It also needs `gh` logged in, so zizmor can include the audits that call the GitHub API, as CI does. Log in with:
+`workflows:check` also needs a `gh` login. Then zizmor can do the audits that call the GitHub API, as CI does. Log in:
 
 ```sh
 gh auth login
 ```
 
-## Releasing
+## Release
 
-1. Change `version` in `package.json` and merge the change to `main` in a pull request.
-2. Push a tag named `v` followed by that version. The tag publishes the package to npm and creates the GitHub release.
+1. Change `version` in `package.json`. Merge the change to `main` in a pull request.
+2. Push a tag. The tag name is `v` and then the version. The tag publishes the package to npm and creates the GitHub release.
 
 ```sh
 git switch main && git pull
