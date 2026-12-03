@@ -1,10 +1,10 @@
-import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import type { Feedback, Outcome } from "./feedback.ts";
 import type { RexFailureReason } from "./rex.ts";
 import type { StatusClearer } from "./status-clearer.ts";
 import type { StatusTexts } from "./status-texts.ts";
 
-type FeedbackUI = Pick<ExtensionUIContext, "setStatus" | "notify">;
+type FeedbackUI = Pick<ExtensionUIContext, "setStatus" | "notify"> & { theme: Pick<ExtensionTheme, "fg"> };
 
 const EXTENSION = "rex-session-start";
 
@@ -27,7 +27,7 @@ export class OmpFeedback implements Feedback, StatusClearer {
   }
 
   private textOf(outcome: Outcome): string {
-    if (outcome === "waiting") return this.texts.waiting;
+    if (outcome === "waiting") return this.currentUI().theme.fg("muted", this.texts.waiting);
     if (outcome === "sent") return this.texts.sent;
     return `${this.texts.failed} ${outcome}`;
   }

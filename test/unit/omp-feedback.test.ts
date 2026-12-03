@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import type { ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
+import type { ExtensionTheme, ExtensionUIContext } from "@oh-my-pi/pi-coding-agent";
 import { OmpFeedback } from "../../src/omp-feedback.ts";
 import { DEFAULT_STATUS_TEXTS } from "../../src/status-texts.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
@@ -17,7 +17,7 @@ test("shows that Rex's session-start text is waiting for the first prompt", () =
 
   sut.status("waiting");
 
-  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "rex → 1st prompt"] }]);
+  expect(ui.messages).toEqual([{ setStatus: ["rex-session-start", "<muted>rex → 1st prompt</muted>"] }]);
 });
 
 test("shows why Rex's session-start text wasn't sent", () => {
@@ -48,6 +48,7 @@ test("clears its status", () => {
 
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
+  theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
 
   setStatus(key: string, text: string | undefined): void {
     this.messages.push({ setStatus: [key, text] });

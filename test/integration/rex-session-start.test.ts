@@ -79,6 +79,7 @@ class OmpFake {
     setStatus: (_key: string, text: string | undefined) => {
       this.statuses.push(text);
     },
+    theme: { fg: (_color: string, text: string) => text },
     notify: (message: string) => {
       this.notifications.push(message);
     },
