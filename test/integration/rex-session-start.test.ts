@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { rexSessionStartWith } from "../../src/rex-session-start.ts";
-import { DEFAULT_STATUS_TEXTS } from "../../src/domain/status-texts.ts";
+import { DEFAULT_STATUS_TEXTS } from "../../src/status/status-texts.ts";
 import { OmpSpy } from "../helpers/omp-spy.ts";
 import { trackForMemoryLeaks } from "../helpers/track-for-memory-leaks.ts";
 
