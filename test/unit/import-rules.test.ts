@@ -156,6 +156,25 @@ test("a dynamic import of a computed module fails", () => {
   expect(unreadable).toEqual(["briefing/outcome.ts imports a computed specifier"]);
 });
 
+test.each(['const fs = require("node:fs");', "const fs = require(`node:fs`);", 'import fs = require("node:fs");'])(
+  "a require counts as an import: %s",
+  (source) => {
+    const required = new Map([["briefing/outcome.ts", source]]);
+
+    const violations = shellViolations(required);
+
+    expect(violations).toEqual(["briefing/outcome.ts imports node:fs"]);
+  },
+);
+
+test("a require of a computed module fails", () => {
+  const computed = new Map([["briefing/outcome.ts", "const fs = require(`node:${name}`);"]]);
+
+  const unreadable = unreadableImports(computed);
+
+  expect(unreadable).toEqual(["briefing/outcome.ts imports a computed specifier"]);
+});
+
 test("a relative import of no file fails", () => {
   const missing = new Map([["briefing/outcome.ts", 'export { clear } from "./missing.ts";']]);
 
