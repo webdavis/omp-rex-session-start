@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { CommandRex } from "../../../src/session-start/command-rex.ts";
+import { CommandRex } from "../../../src/rex/command-rex.ts";
 import { CommandRunnerSpy } from "../../helpers/command-runner-spy.ts";
 import { EnvironmentStub } from "../../helpers/environment-stub.ts";
 import { NamingPreferenceStub } from "../../helpers/naming-preference-stub.ts";

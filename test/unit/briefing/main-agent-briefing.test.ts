@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { MainAgentBriefing } from "../../../src/session-start/main-agent-briefing.ts";
-import type { RexAnswer } from "../../../src/session-start/rex-answer.ts";
+import { MainAgentBriefing } from "../../../src/briefing/main-agent-briefing.ts";
+import type { RexAnswer } from "../../../src/rex/rex-answer.ts";
 import { FeedbackSpy } from "../../helpers/feedback-spy.ts";
 import { RexSpy } from "../../helpers/rex-spy.ts";
 import { trackForMemoryLeaks } from "../../helpers/track-for-memory-leaks.ts";

@@ -1,5 +1,5 @@
 import type { Feedback } from "./feedback.ts";
-import type { Rex } from "./rex.ts";
+import type { Rex } from "../rex/rex.ts";
 
 export class MainAgentBriefing {
   constructor(

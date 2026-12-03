@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { mayAskAgain } from "../../../src/session-start/may-ask-again.ts";
-import type { RexAnswer } from "../../../src/session-start/rex-answer.ts";
+import { mayAskAgain } from "../../../src/rex/may-ask-again.ts";
+import type { RexAnswer } from "../../../src/rex/rex-answer.ts";
 
 const SESSION_START: RexAnswer = {
   kind: "answer",

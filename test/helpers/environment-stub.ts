@@ -1,4 +1,4 @@
-import type { Environment } from "../../src/session-start/environment.ts";
+import type { Environment } from "../../src/rex/environment.ts";
 
 export class EnvironmentStub implements Environment {
   constructor(

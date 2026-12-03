@@ -1,7 +1,7 @@
-import { wordingOf } from "../session-start/answer-wording.ts";
-import type { Feedback } from "../session-start/feedback.ts";
-import type { Outcome } from "../session-start/outcome.ts";
-import type { RexFailureReason } from "../session-start/rex-answer.ts";
+import { wordingOf } from "../briefing/answer-wording.ts";
+import type { Feedback } from "../briefing/feedback.ts";
+import type { Outcome } from "../briefing/outcome.ts";
+import type { RexFailureReason } from "../rex/rex-answer.ts";
 import { statusChangeFor } from "./status-change.ts";
 import { statusPiecesOf } from "./status-pieces.ts";
 import type { StatusSurface } from "./status-surface.ts";

@@ -1,6 +1,6 @@
-import type { Feedback } from "../../src/session-start/feedback.ts";
-import type { Outcome } from "../../src/session-start/outcome.ts";
-import type { RexFailureReason } from "../../src/session-start/rex-answer.ts";
+import type { Feedback } from "../../src/briefing/feedback.ts";
+import type { Outcome } from "../../src/briefing/outcome.ts";
+import type { RexFailureReason } from "../../src/rex/rex-answer.ts";
 
 export class FeedbackSpy implements Feedback {
   messages: ({ status: Outcome } | { warn: RexFailureReason })[] = [];

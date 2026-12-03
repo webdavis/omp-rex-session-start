@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { OmpCommandRunner } from "../../../src/session-start/omp-command-runner.ts";
+import { OmpCommandRunner } from "../../../src/rex/omp-command-runner.ts";
 import { OmpExecSpy } from "../../helpers/omp-exec-spy.ts";
 import { trackForMemoryLeaks } from "../../helpers/track-for-memory-leaks.ts";
 

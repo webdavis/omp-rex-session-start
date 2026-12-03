@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { sessionStartAnswerOf } from "../../../src/session-start/session-start-answer.ts";
+import { sessionStartAnswerOf } from "../../../src/rex/session-start-answer.ts";
 
 test("answers with rex's session-start text and the session naming it was made with", () => {
   const answer = sessionStartAnswerOf({ kind: "exited", code: 0, output: "You're running in a Rex terminal.\n" }, true);

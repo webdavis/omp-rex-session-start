@@ -1,6 +1,6 @@
-import { wordingOf } from "../session-start/answer-wording.ts";
-import type { NamingPreference } from "../session-start/naming-preference.ts";
-import type { Rex } from "../session-start/rex.ts";
+import { wordingOf } from "../briefing/answer-wording.ts";
+import type { NamingPreference } from "../rex/naming-preference.ts";
+import type { Rex } from "../rex/rex.ts";
 
 export class RexSessionStartCommand {
   constructor(

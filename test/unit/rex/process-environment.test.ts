@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ProcessEnvironment } from "../../../src/session-start/process-environment.ts";
+import { ProcessEnvironment } from "../../../src/rex/process-environment.ts";
 import { trackForMemoryLeaks } from "../../helpers/track-for-memory-leaks.ts";
 
 test("is inside Rex when REX_BLOCK is set", () => {

@@ -1,4 +1,4 @@
-import type { Outcome } from "../session-start/outcome.ts";
+import type { Outcome } from "../briefing/outcome.ts";
 import type { StatusTexts } from "./status-texts.ts";
 
 export type Tone = "muted" | "success" | "error";
