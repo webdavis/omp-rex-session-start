@@ -7,8 +7,20 @@ const FIVE_MINUTES = 300_000;
 const PLUGIN = "@webdavis/omp-rex-session-start";
 const ONE_MINUTE = 60_000;
 
+export interface ResolvedSettings {
+  sentVisibleMilliseconds: number;
+  statusTexts: StatusTexts;
+}
+
 export class OmpSettings implements Settings {
   constructor(private readonly store: PluginSettingsStore) {}
+
+  async resolve(cwd: string): Promise<ResolvedSettings> {
+    return {
+      sentVisibleMilliseconds: await this.sentVisibleMilliseconds(cwd),
+      statusTexts: await this.statusTexts(cwd),
+    };
+  }
 
   async sentVisibleMilliseconds(cwd: string): Promise<number> {
     try {
