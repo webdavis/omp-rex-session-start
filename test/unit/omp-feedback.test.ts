@@ -146,6 +146,15 @@ test("cancels the pending hide when waiting follows a sent", () => {
   expect(timer.messages).toEqual([{ after: VISIBLE_MILLISECONDS }, "cancel"]);
 });
 
+test("does not restart the hide for a sent that follows a sent", () => {
+  const { sut, timer } = makeSUT();
+
+  sut.status("sent");
+  sut.status("sent");
+
+  expect(timer.messages).toEqual([{ after: VISIBLE_MILLISECONDS }]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
   theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
