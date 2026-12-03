@@ -1,4 +1,4 @@
-import type { CommandResult } from "./command-runner.ts";
+import type { CommandResult } from "./command-result.ts";
 import type { RexAnswer } from "./rex-answer.ts";
 
 export function sessionStartAnswerOf(result: CommandResult, agentsNameSessions: boolean): RexAnswer {

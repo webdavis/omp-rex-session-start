@@ -1,5 +1,6 @@
 import type { ExtensionAPI } from "@oh-my-pi/pi-coding-agent";
-import type { CommandResult, CommandRunner } from "./command-runner.ts";
+import type { CommandResult } from "./command-result.ts";
+import type { CommandRunner } from "./command-runner.ts";
 
 export class OmpCommandRunner implements CommandRunner {
   constructor(private readonly exec: ExtensionAPI["exec"]) {}
