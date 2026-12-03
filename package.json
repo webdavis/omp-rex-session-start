@@ -44,9 +44,9 @@
         "description": "The status shown when the text couldn't be sent. The reason follows it."
       },
       "sentVisibleFor": {
-        "type": "number",
-        "default": 5,
-        "description": "How many minutes the sent status stays in the status line. If you change it, it applies once you start a new session or restart omp."
+        "type": "string",
+        "default": "5m",
+        "description": "How long the sent status stays in the status line: a number and a unit, as in 30s, 5m, 2h or 1d. If you change it, it applies once you start a new session or restart omp."
       }
     }
   },
