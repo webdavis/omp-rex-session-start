@@ -59,6 +59,22 @@ test("cancels the timer that is pending once the first platform timer has fired"
   ]);
 });
 
+test("never runs after an infinite delay", () => {
+  const { sut, timers } = makeSUT();
+  let ran = false;
+
+  sut.after(Infinity, () => {
+    ran = true;
+  });
+  timers.elapse();
+  timers.elapse();
+
+  expect([timers.messages, ran]).toEqual([
+    [{ setTimeout: 2_147_483_647 }, { setTimeout: 2_147_483_647 }, { setTimeout: 2_147_483_647 }],
+    false,
+  ]);
+});
+
 type OmpTimers = Pick<ExtensionContext, "setTimeout" | "clearTimer">;
 type OmpTimerHandle = ReturnType<OmpTimers["setTimeout"]>;
 
