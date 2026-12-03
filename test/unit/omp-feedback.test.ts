@@ -112,6 +112,16 @@ test("still shows a status after a warning", () => {
   expect(ui.messages).toEqual([WARNED, TIMED_OUT]);
 });
 
+test("keeps a failure that follows a sent visible after the visible time", () => {
+  const { sut, ui, timer } = makeSUT();
+
+  sut.status("sent");
+  sut.status("timed out");
+  timer.elapse();
+
+  expect(ui.messages).toEqual([SENT, TIMED_OUT]);
+});
+
 class UISpy implements Pick<ExtensionUIContext, "setStatus" | "notify"> {
   messages: object[] = [];
   theme: Pick<ExtensionTheme, "fg"> = { fg: (color, text) => `<${color}>${text}</${color}>` };
