@@ -11,12 +11,12 @@ test("the sent status is visible for 5 minutes when no time is set", async () =>
   expect((await sut.resolve("/a/project")).sentVisibleMilliseconds).toBe(FIVE_MINUTES);
 });
 
-test("reads this plugin's settings for the project it is given", async () => {
+test("reads this plugin's settings once, for the project it is given", async () => {
   const { sut, store } = makeSUT();
 
   await sut.resolve("/a/project");
 
-  expect(store.messages[0]).toEqual(["@webdavis/omp-rex-session-start", "/a/project"]);
+  expect(store.messages).toEqual([["@webdavis/omp-rex-session-start", "/a/project"]]);
 });
 
 test("the sent status is visible for the minutes that are set", async () => {

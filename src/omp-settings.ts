@@ -15,33 +15,21 @@ export class OmpSettings {
   constructor(private readonly store: PluginSettingsStore) {}
 
   async resolve(cwd: string): Promise<ResolvedSettings> {
-    return {
-      sentVisibleMilliseconds: await this.sentVisibleMilliseconds(cwd),
-      statusTexts: await this.statusTexts(cwd),
-    };
-  }
-
-  private async sentVisibleMilliseconds(cwd: string): Promise<number> {
+    let stored: Record<string, unknown>;
     try {
-      const { sentVisibleFor } = await this.store.read(PLUGIN, cwd);
-      const milliseconds = millisecondsOf(sentVisibleFor);
-      return milliseconds !== undefined && milliseconds > 0 ? milliseconds : FIVE_MINUTES;
+      stored = await this.store.read(PLUGIN, cwd);
     } catch {
-      return FIVE_MINUTES;
+      return { sentVisibleMilliseconds: FIVE_MINUTES, statusTexts: DEFAULT_STATUS_TEXTS };
     }
-  }
-
-  private async statusTexts(cwd: string): Promise<StatusTexts> {
-    try {
-      const stored = await this.store.read(PLUGIN, cwd);
-      return {
+    const milliseconds = millisecondsOf(stored.sentVisibleFor);
+    return {
+      sentVisibleMilliseconds: milliseconds !== undefined && milliseconds > 0 ? milliseconds : FIVE_MINUTES,
+      statusTexts: {
         waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
         sent: textOr(stored.sentText, DEFAULT_STATUS_TEXTS.sent),
         failed: textOr(stored.failedText, DEFAULT_STATUS_TEXTS.failed),
-      };
-    } catch {
-      return DEFAULT_STATUS_TEXTS;
-    }
+      },
+    };
   }
 }
 
