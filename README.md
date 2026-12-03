@@ -26,7 +26,7 @@ omp's status line shows how it's going. These are the default texts, which [Sett
 | `rex ✗ rex not found` | omp couldn't find the `rex` command                      |
 | `rex ✗ rex failed`    | Rex answered with an error or nothing                    |
 
-`rex ✓ armed` clears itself after 5 minutes. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
+`rex ✓ armed` clears itself after 5 minutes, or the time you set. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
 
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
@@ -39,13 +39,15 @@ Run `/rex-session-start` to see the text the agent was sent, or why none was, an
 | `waitingText`    | The status shown until your first prompt              | `rex → 1st prompt` |
 | `sentText`       | The status shown once the agent got the text          | `rex ✓ armed`      |
 | `failedText`     | The status shown on a failure, followed by the reason | `rex ✗`            |
-| `sentVisibleFor` | How many minutes the sent status stays on screen      | `5`                |
+| `sentVisibleFor` | How long the sent status stays on screen              | `5m`               |
 
 ```sh
-omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2
+omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2m
 ```
 
-A change applies once you start a new session or restart omp. A time that isn't a number above zero gives the default, and so does a blank status text.
+A change applies once you start a new session or restart omp. Write the time as a number and a unit: `30s`, `5m`, `2h` or `1d`. Units can be joined, as in `1h30m`, and a number without a unit is minutes.
+
+A time that can't be read this way, or isn't above zero, gives the default. So does a blank status text.
 
 ## Session naming
 
