@@ -24,7 +24,7 @@ export class OmpSettings implements Settings {
     return {
       waiting: textOr(stored.waitingText, DEFAULT_STATUS_TEXTS.waiting),
       sent: textOr(stored.sentText, DEFAULT_STATUS_TEXTS.sent),
-      failed: DEFAULT_STATUS_TEXTS.failed,
+      failed: textOr(stored.failedText, DEFAULT_STATUS_TEXTS.failed),
     };
   }
 }
