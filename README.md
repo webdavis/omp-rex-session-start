@@ -28,6 +28,8 @@ omp's status line shows how it's going. These are the default texts, which [Sett
 
 `rex ✓ armed` clears itself after 5 minutes, or the time you set. A later success shows nothing. A failure shows again and stays until the next success, which shows `rex ✓ armed` again.
 
+The first word is muted. The rest is in your theme's success color when sent and its error color on a failure. Where omp draws statuses in one color, the marks still tell the states apart.
+
 A failure also shows a warning, once per session. The extension asks Rex again a minute later.
 
 Run `/rex-session-start` to see the text the agent was sent, or why none was, and whether session naming is on.
