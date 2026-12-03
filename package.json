@@ -1,7 +1,7 @@
 {
   "name": "@webdavis/omp-rex-session-start",
   "version": "0.3.0",
-  "description": "Send Rex's session-start text to an omp agent running in a Rex pane.",
+  "description": "Send Rex's session-start text to an omp agent that runs in a Rex pane.",
   "keywords": [
     "omp",
     "oh-my-pi",
@@ -31,22 +31,22 @@
       "waitingText": {
         "type": "string",
         "default": "rex → 1st prompt",
-        "description": "The status shown until the first prompt sends Rex's session-start text."
+        "description": "The status that shows until the first prompt sends Rex's session-start text."
       },
       "sentText": {
         "type": "string",
         "default": "rex ✓ armed",
-        "description": "The status shown once the agent got Rex's session-start text."
+        "description": "The status that shows after the agent gets Rex's session-start text."
       },
       "failedText": {
         "type": "string",
         "default": "rex ✗",
-        "description": "The status shown when the text couldn't be sent. The reason follows it."
+        "description": "The status that shows when the extension cannot send the text. The reason follows it."
       },
       "sentVisibleFor": {
         "type": "string",
         "default": "5m",
-        "description": "How long the sent status stays in the status line: a number and a unit, as in 30s, 5m, 2h or 1d. If you change it, it applies once you start a new session or restart omp."
+        "description": "How long the sent status stays in the status line. Write a number and a unit, as in 30s, 5m, 2h or 1d. A change applies when you start a new session or restart omp."
       }
     }
   },
