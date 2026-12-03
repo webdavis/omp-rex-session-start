@@ -1,4 +1,4 @@
-import type { NamingPreference } from "../../src/controllers/naming-preference.ts";
+import type { NamingPreference } from "../../src/session-start/naming-preference.ts";
 
 export class NamingPreferenceStub implements NamingPreference {
   constructor(private readonly agentsName: boolean) {}

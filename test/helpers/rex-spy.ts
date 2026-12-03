@@ -1,5 +1,5 @@
-import type { Rex } from "../../src/controllers/rex.ts";
-import type { RexAnswer } from "../../src/domain/rex-answer.ts";
+import type { Rex } from "../../src/session-start/rex.ts";
+import type { RexAnswer } from "../../src/session-start/rex-answer.ts";
 
 export class RexSpy implements Rex {
   asks = 0;

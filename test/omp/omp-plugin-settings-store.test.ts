@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { OmpPluginSettingsStore } from "../../src/infrastructure/omp-plugin-settings-store.ts";
+import { OmpPluginSettingsStore } from "../../src/settings/omp-plugin-settings-store.ts";
 
 const LOADING_OMP_TAKES_LONGER_THAN_A_UNIT_TEST = 5_000;
 const A_PROJECT_WITHOUT_SETTINGS = import.meta.dir;
