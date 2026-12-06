@@ -90,12 +90,11 @@ gh auth login
 
 ## Release
 
-1. Change `version` in `package.json`. Merge the change to `main` in a pull request.
-2. Push a tag. The tag name is `v` and then the version. The tag publishes the package to npm and creates the GitHub release.
+Each merge to `main` makes a release. No manual step is necessary. The `publish` workflow does these steps:
 
-```sh
-git switch main && git pull
-version=$(jq -r .version package.json)
-git tag -s "v$version" -m "v$version"
-git push origin "v$version"
-```
+1. It does the checks.
+2. It calculates the next version from the commits since the last tag. A breaking change increases the first number. A `feat` commit increases the second number. All other commits increase the third number.
+3. It writes the version to `package.json`, commits the change to `main` and tags the commit. The commit and the tag are signed.
+4. It publishes the package to npm and creates the GitHub release.
+
+After a merge, pull `main` to get the version commit.
