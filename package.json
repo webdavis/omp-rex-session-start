@@ -55,7 +55,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "verify": "bun test --timeout=200 && bun run typechecker && bun run format:check",
-    "workflows:check": "actionlint && GH_TOKEN=$(gh auth token) zizmor .github/workflows"
+    "workflows:check": "actionlint && GH_TOKEN=$(gh auth token) zizmor .github/workflows",
+    "scripts:check": "shellcheck scripts/*.sh && shfmt -d -i 2 scripts/*.sh"
   },
   "devDependencies": {
     "@babel/parser": "8.1.5",
