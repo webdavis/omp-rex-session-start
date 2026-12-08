@@ -12,7 +12,7 @@ omp plugin install npm:@webdavis/omp-rex-session-start
 
 Restart omp after the install.
 
-## Use
+## Usage
 
 You do not have to do anything. Inside a Rex pane, the main agent gets the text before its first reply. Subagents do not get the text. Outside Rex, the extension does nothing.
 
