@@ -6,7 +6,7 @@ Rex gives Claude Code and Codex this text through their hooks. omp has no Rex ho
 
 ## Install
 
-```sh
+```bash
 omp plugin install npm:@webdavis/omp-rex-session-start
 ```
 
@@ -43,7 +43,7 @@ Run `/rex-session-start` to see the text that the extension sent to the agent, o
 | `failedText`     | The status that shows on a failure, then the reason | `rex ✗`            |
 | `sentVisibleFor` | How long the sent status stays on screen            | `5m`               |
 
-```sh
+```bash
 omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2m
 ```
 
@@ -63,7 +63,7 @@ Rex can ask agents to name their sessions. This extension follows the Rex app's 
 
 ## Develop
 
-```sh
+```bash
 bun install                # installs the dependencies in package.json
 bun test                   # runs all the tests
 bun test test/unit         # runs the unit tests, which load nothing from omp
@@ -79,19 +79,19 @@ bun run scripts:check      # runs shellcheck and shfmt on the shell scripts
 
 `workflows:check` needs `actionlint` and `zizmor`. They are separate programs, not dependencies. Install them:
 
-```sh
+```bash
 brew install actionlint zizmor
 ```
 
 `workflows:check` also needs a `gh` login. Then zizmor can do the audits that call the GitHub API, as CI does. Log in:
 
-```sh
+```bash
 gh auth login
 ```
 
 `scripts:check` needs `shellcheck` and `shfmt`. They are separate programs, not dependencies. Install them:
 
-```sh
+```bash
 brew install shellcheck shfmt
 ```
 
