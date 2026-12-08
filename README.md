@@ -6,7 +6,7 @@ Rex gives Claude Code and Codex this text through their hooks. omp has no Rex ho
 
 ## Install
 
-```sh
+```bash
 omp plugin install npm:@webdavis/omp-rex-session-start
 ```
 
@@ -43,7 +43,7 @@ Run `/rex-session-start` to see the text that the extension sent to the agent, o
 | `failedText`     | The status that shows on a failure, then the reason | `rex ✗`            |
 | `sentVisibleFor` | How long the sent status stays on screen            | `5m`               |
 
-```sh
+```bash
 omp plugin config set @webdavis/omp-rex-session-start sentVisibleFor 2m
 ```
 
@@ -63,8 +63,20 @@ Rex can ask agents to name their sessions. This extension follows the Rex app's 
 
 ## Develop
 
-```sh
-bun install                # installs the dependencies in package.json
+### Setup
+
+Run this once after cloning:
+
+```bash
+bun run setup
+```
+
+It installs the dependencies, installs the linters for the GitHub Actions workflows and the shell scripts with
+Homebrew, and logs you in to GitHub if you are not already, so zizmor can call the GitHub API as CI does.
+
+### Commands
+
+```bash
 bun test                   # runs all the tests
 bun test test/unit         # runs the unit tests, which load nothing from omp
 bun test test/integration  # runs the integration tests, which use a fake omp
@@ -77,31 +89,23 @@ bun run workflows:check    # runs actionlint and zizmor on the GitHub Actions wo
 bun run scripts:check      # runs shellcheck and shfmt on the shell scripts
 ```
 
-`workflows:check` needs `actionlint` and `zizmor`. They are separate programs, not dependencies. Install them:
+## Versions
 
-```sh
-brew install actionlint zizmor
-```
+Every merge to `main` publishes a new version to npm. See [Releases](https://github.com/webdavis/omp-rex-session-start/releases) for
+what changed in each one.
 
-`workflows:check` also needs a `gh` login. Then zizmor can do the audits that call the GitHub API, as CI does. Log in:
+For automatic versioning, `git` commits must follow
+[Conventional Commit](https://www.conventionalcommits.org/en/v1.0.0/) style. This means the `git` commit subject line
+needs to be written in one of the following formats:
 
-```sh
-gh auth login
-```
+- `type: summary`
+- `type(scope): summary`
 
-`scripts:check` needs `shellcheck` and `shfmt`. They are separate programs, not dependencies. Install them:
+The commit type sets the next version number. Here is a breakdown of the different commit types and their corresponding
+version bumps:
 
-```sh
-brew install shellcheck shfmt
-```
-
-## Release
-
-Each merge to `main` makes a release. No manual step is necessary. The `publish` workflow does these steps:
-
-1. It does the checks.
-2. It calculates the next version from the commits since the last git tag. A breaking change increases the first number. A `feat` commit increases the second number. All other commits increase the third number.
-3. It writes the version to `package.json`, commits the change to `main` and creates a git tag for the commit. The commit and the git tag are signed.
-4. It publishes the package to npm and creates the GitHub release.
-
-After a merge, pull `main` to get the version commit.
+| Commit            | Type                                                                                       | Raises           | Example            |
+| ----------------- | ------------------------------------------------------------------------------------------ | ---------------- | ------------------ |
+| A breaking change | Any type followed by `!`, such as `feat!`, or a `BREAKING CHANGE:` line in the commit body | The major number | `1.4.2` to `2.0.0` |
+| A new feature     | `feat`                                                                                     | The minor number | `1.4.2` to `1.5.0` |
+| Anything else     | `fix`, `perf`, `refactor`, `docs`, `style`, `test`, `build`, `ci`, `chore`                 | The patch number | `1.4.2` to `1.4.3` |

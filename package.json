@@ -56,7 +56,8 @@
     "format:check": "prettier --check .",
     "verify": "bun test --timeout=200 && bun run typechecker && bun run format:check",
     "workflows:check": "actionlint && GH_TOKEN=$(gh auth token) zizmor .github/workflows",
-    "scripts:check": "shellcheck scripts/*.sh && shfmt -d -i 2 scripts/*.sh"
+    "scripts:check": "shellcheck scripts/*.sh && shfmt -d -i 2 scripts/*.sh",
+    "setup": "bun install && brew install actionlint zizmor shellcheck shfmt && (gh auth status >/dev/null 2>&1 || gh auth login)"
   },
   "devDependencies": {
     "@babel/parser": "8.1.5",
